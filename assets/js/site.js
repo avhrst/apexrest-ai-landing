@@ -171,6 +171,49 @@
     runGateSequence(currentScenario);
   }
 
+  const showcaseTabs = Array.from(document.querySelectorAll(".showcase-tab"));
+  if (showcaseTabs.length) {
+    const panelFor = (tab) => document.getElementById(tab.getAttribute("aria-controls"));
+    const selectTab = (tab, focus = false) => {
+      showcaseTabs.forEach((item) => {
+        const selected = item === tab;
+        item.classList.toggle("is-selected", selected);
+        item.setAttribute("aria-selected", String(selected));
+        item.tabIndex = selected ? 0 : -1;
+        const panel = panelFor(item);
+        if (panel) panel.hidden = !selected;
+      });
+      if (focus) tab.focus();
+      tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+    };
+
+    showcaseTabs.forEach((tab, index) => {
+      tab.addEventListener("click", (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        selectTab(tab);
+      });
+      tab.addEventListener("keydown", (event) => {
+        const last = showcaseTabs.length - 1;
+        const next = { ArrowRight: index === last ? 0 : index + 1, ArrowLeft: index === 0 ? last : index - 1, Home: 0, End: last }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        selectTab(showcaseTabs[next], true);
+      });
+    });
+
+    const fromHash = showcaseTabs.find((tab) => `#${tab.getAttribute("aria-controls")}` === window.location.hash);
+    const initial = fromHash || showcaseTabs.find((tab) => tab.classList.contains("is-selected")) || showcaseTabs[0];
+    showcaseTabs.forEach((item) => {
+      const selected = item === initial;
+      item.classList.toggle("is-selected", selected);
+      item.setAttribute("aria-selected", String(selected));
+      item.tabIndex = selected ? 0 : -1;
+      const panel = panelFor(item);
+      if (panel) panel.hidden = !selected;
+    });
+  }
+
   const videoFrame = document.getElementById("video-frame");
   const episodeLinks = Array.from(document.querySelectorAll(".episode[data-video]"));
   if (videoFrame && episodeLinks.length) {
@@ -254,6 +297,16 @@
         if (isModifiedClick(event)) return;
         event.preventDefault();
         select(link);
+      });
+    });
+
+    document.querySelectorAll("a[data-episode]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const episode = episodeLinks.find((item) => item.dataset.video === link.dataset.episode);
+        if (!episode || isModifiedClick(event)) return;
+        event.preventDefault();
+        select(episode);
+        videoFrame.scrollIntoView({ behavior: prefersReducedMotion.matches ? "auto" : "smooth", block: "center" });
       });
     });
 

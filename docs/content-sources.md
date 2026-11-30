@@ -1,5 +1,12 @@
 # Website content sources
 
+## Hero redesign with the measured result (2026-11-30)
+
+- At the owner's request the hero leads with one measured number and a five-tab feature showcase (library + OpenAI Decisions API, local preview, review mode, precise changes, guarded delivery).
+- **52%.** Source: upstream [implementation status, “Home Finance qualification (2026-11-17)”](https://apexrest-dev.github.io/apexrest/implementation-status/#home-finance-qualification-2026-11-17) at `b3d51d89`. Fixed twelve-page task, ten skills-only generations and ten optimized APEXREST generations, same model (GPT-6.1 Sol Medium). Mean native authoring including every repair: 659.704 s (shown as 11:00) against 313.511 s (5:14), a 52.477% reduction. Uncached main-model input fell from 178,394.8 to 65,964.6 tokens (−63%); Decisions ran in every optimized generation and its 22,305.4 input tokens are separate. The skills-only arm used Oracle's APEXlang 26.1 inventory, example-application and compile skills. Upstream states that this fixed-task observation establishes no general speed SLA; the site repeats that next to the number. The historical (non-optimized) APEXREST cohort averaged 648.849 s and is not shown.
+- Showcase statements: Decisions shortlist of up to 64 candidates in one batched request, off by default with the user's own key, at most three lookups per change ([features](https://github.com/apexrest-dev/apexrest/blob/b3d51d89eddb59586f78007948cd3014fcbef298/docs/features.md)); exact plans that expire after 30 minutes and DEV/QA/TEST-only deployment ([deployment safety](https://apexrest-dev.github.io/apexrest/deployment/)). The APEXlang diff is the edit shown in episode 01.
+- `assets/showcase/local-preview.jpg` and `review-mode.jpg` are real captures of the Preview Showcase application in the local preview, taken for the review-mode video and resized to 1600 px. They show Oracle Universal Theme as rendered by the preview.
+
 ## Video series (2026-11-30)
 
 - Section 04 embeds the seven episodes of the [“Oracle APEX with AI agents”](https://www.youtube.com/playlist?list=PLe3nsyhtHRGk) playlist on the [@apexrest-dev](https://www.youtube.com/@apexrest-dev) channel (channel `UCus-gnOXp0K_FwqO03dnt8Q`), published 2026-11-04. Titles, durations and descriptions come from the public playlist feed and watch pages; site titles are shortened and the Ukrainian page translates them. The channel's 2021–2022 uploads (APEX lessons in Russian, a CRM demo, a holiday greeting) predate APEXREST and are not shown.
