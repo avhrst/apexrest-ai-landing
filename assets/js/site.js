@@ -8,12 +8,20 @@
     openNavigation: "Відкрити навігацію",
     closeNavigation: "Закрити навігацію",
     selected: (id) => `Демонстраційний приклад ${id} обрано. Показуємо контрольні етапи.`,
-    awaitingApproval: (id) => `У демонстраційному прикладі ${id} перевірки завершено. Імпорт можливий лише в межах вашого дозволу. Реальні дії не виконуються.`
+    awaitingApproval: (id) => `У демонстраційному прикладі ${id} перевірки завершено. Імпорт можливий лише в межах вашого дозволу. Реальні дії не виконуються.`,
+    episodeLabel: "ЕПІЗОД",
+    play: "Відтворити епізод",
+    episodeSelected: (number, title) => `Обрано епізод ${number}: ${title}.`,
+    episodePlaying: (number, title) => `Відтворюється епізод ${number}: ${title}.`
   } : {
     openNavigation: "Open navigation",
     closeNavigation: "Close navigation",
     selected: (id) => `Example ${id} selected. Illustrating delivery gates.`,
-    awaitingApproval: (id) => `In example ${id}, checks are complete. Import stays within your authorization. No live actions are performed.`
+    awaitingApproval: (id) => `In example ${id}, checks are complete. Import stays within your authorization. No live actions are performed.`,
+    episodeLabel: "EPISODE",
+    play: "Play episode",
+    episodeSelected: (number, title) => `Episode ${number} selected: ${title}.`,
+    episodePlaying: (number, title) => `Playing episode ${number}: ${title}.`
   };
 
   const setMenuState = (open) => {
@@ -161,6 +169,95 @@
     gateObserver.observe(workOrder);
   } else if (workOrder) {
     runGateSequence(currentScenario);
+  }
+
+  const videoFrame = document.getElementById("video-frame");
+  const episodeLinks = Array.from(document.querySelectorAll(".episode[data-video]"));
+  if (videoFrame && episodeLinks.length) {
+    const posterTemplate = videoFrame.innerHTML;
+    const videoTitle = document.getElementById("video-title");
+    const videoDescription = document.getElementById("video-description");
+    const videoMeta = document.getElementById("video-meta");
+    const videoYouTube = document.getElementById("video-youtube");
+    const videoStatus = document.getElementById("video-status");
+    let current = episodeLinks.find((link) => link.classList.contains("is-selected")) || episodeLinks[0];
+    let playing = false;
+
+    const isModifiedClick = (event) => event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+
+    const markEpisodes = () => {
+      episodeLinks.forEach((link) => {
+        const selected = link === current;
+        link.classList.toggle("is-selected", selected);
+        link.classList.toggle("is-playing", selected && playing);
+        if (selected) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    };
+
+    const play = () => {
+      const { video, number, title } = current.dataset;
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video)}?autoplay=1&rel=0&playsinline=1`;
+      iframe.title = `${number} — ${title}`;
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.allowFullscreen = true;
+      videoFrame.replaceChildren(iframe);
+      playing = true;
+      markEpisodes();
+      if (videoStatus) videoStatus.textContent = messages.episodePlaying(number, title);
+      iframe.focus();
+    };
+
+    const showPoster = () => {
+      const { video, number, title } = current.dataset;
+      videoFrame.innerHTML = posterTemplate;
+      const poster = videoFrame.querySelector(".video-poster");
+      const image = videoFrame.querySelector("img");
+      const label = videoFrame.querySelector(".video-play-label");
+      poster.href = `https://youtu.be/${video}`;
+      poster.dataset.video = video;
+      image.src = `${image.getAttribute("src").replace(/[^/]+\.jpg$/, "")}${video}.jpg`;
+      label.textContent = `${messages.play} ${number} — ${title}`;
+      poster.addEventListener("click", (event) => {
+        if (isModifiedClick(event)) return;
+        event.preventDefault();
+        play();
+      });
+    };
+
+    const select = (link) => {
+      const keepPlaying = playing;
+      current = link;
+      const { video, number, title, description, duration } = link.dataset;
+      if (videoTitle) videoTitle.textContent = title;
+      if (videoDescription) videoDescription.textContent = description;
+      if (videoMeta) videoMeta.textContent = `${messages.episodeLabel} ${number} · ${duration}`;
+      if (videoYouTube) videoYouTube.href = `https://youtu.be/${video}`;
+      if (keepPlaying) {
+        play();
+      } else {
+        playing = false;
+        showPoster();
+        markEpisodes();
+        if (videoStatus) videoStatus.textContent = messages.episodeSelected(number, title);
+      }
+      const stage = videoFrame.getBoundingClientRect();
+      if (stage.top < 64 || stage.bottom > window.innerHeight) {
+        videoFrame.scrollIntoView({ behavior: prefersReducedMotion.matches ? "auto" : "smooth", block: "center" });
+      }
+    };
+
+    episodeLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (isModifiedClick(event)) return;
+        event.preventDefault();
+        select(link);
+      });
+    });
+
+    showPoster();
   }
 
   const year = document.getElementById("current-year");
