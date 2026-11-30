@@ -42,13 +42,13 @@ python3 scripts/check-site.py
 git diff --check
 ```
 
-`scripts/check-site.py` covers local paths, fragment targets, EN/UK ID parity, JSON-LD, CSS braces and the sitemap. Add `--external` to check product links and compare the page version with npm `latest`. The Pages workflow runs the local checks before every deploy; `.github/workflows/site-links.yml` runs the external check weekly.
+`scripts/check-site.py` covers local paths, fragment targets, EN/UK ID parity, JSON-LD, CSS braces and the sitemap. Add `--external` to check product links and compare the page version with npm `latest`. `.github/workflows/site-checks.yml` runs the local checks after every push to `main`; `.github/workflows/site-links.yml` runs the external check weekly.
 
-The two pages share `assets/css/site.css`, `assets/js/site.js` and local fonts. Public images must also be included in `.github/workflows/pages.yml`. Keep the brandbook, authoring tools and source archive outside the staged Pages surface.
+The two pages share `assets/css/site.css`, `assets/js/site.js` and local fonts.
 
 ## Publishing
 
-The GitHub Actions Pages workflow stages the public files after a push to `main`. It includes both language routes, the 404 page, local SVG logos, fonts/licences and social previews. It excludes the source archive and brandbook. GitHub Pages must use **GitHub Actions** as its source, with `apex.rest` configured as the domain. Pushing, changing Pages settings and changing DNS require an explicit user request.
+Cloudflare serves `apex.rest` and deploys a push to `main` automatically; its configuration lives outside this repository. It publishes the repository files as they are, including the brandbook, source archive and authoring tools, so never commit secrets or private material. Pages are cached at the edge; add a query string such as `?v=1` to check a fresh deploy. GitHub Pages is not used. Pushing and changing Cloudflare or DNS settings require an explicit user request.
 
 The implementation story is grounded in [APEXREST](https://github.com/apexrest-dev/apexrest), [pi-apex](https://github.com/avhrst/pi-apex), [pi-slack-team](https://github.com/avhrst/pi-slack-team), and [Oracle APEX documentation](https://docs.oracle.com/en/database/oracle/apex/26.1/apxdc/introduction.html).
 

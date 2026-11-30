@@ -12,7 +12,7 @@ Do not restore the former 1C/BAS news blog, monitoring feeds, bilingual redirect
 
 ## Architecture
 
-Keep the site static and framework-free unless the user explicitly requests an architectural change. GitHub Pages publishes a staged public surface without a package manager or build framework.
+Keep the site static and framework-free unless the user explicitly requests an architectural change. Cloudflare publishes the repository files as they are, without a package manager or build framework, so every committed file is public at `apex.rest`.
 
 - `index.html` — page content, metadata, and structured data
 - `assets/css/site.css` — visual system and responsive layout
@@ -22,12 +22,11 @@ Keep the site static and framework-free unless the user explicitly requests an a
 - `assets/og.png` and `assets/og-uk.png` — social preview images
 - `uk/index.html` — complete Ukrainian page with a visible language switch
 - `blog/replacing-1c-with-oracle-apex/` and `uk/blog/zamina-1c-na-oracle-apex/` — the single EN/UK case-study article (styles in `assets/css/article.css`, screenshots in `assets/blog/trade-1c/`); it is one case study, not a restored 1C/BAS news blog
-- `brand/` — editable HTML/PDF brandbook, source archive and authoring tools (repository-only)
-- `404.html` — branded GitHub Pages fallback
-- `.github/workflows/pages.yml` — GitHub Pages deployment workflow; runs the site checks before staging
+- `brand/` — editable HTML/PDF brandbook, source archive and authoring tools (not linked from the site, but publicly reachable)
+- `404.html` — branded not-found page
+- `.github/workflows/site-checks.yml` — runs the local site checks after a push to `main`
 - `.github/workflows/site-links.yml` — weekly external-link, plugin-source and npm-version check
-- `scripts/check-site.py` — standard-library site checks (repository-only)
-- `CNAME` — custom domain
+- `scripts/check-site.py` — standard-library site checks (not linked from the site)
 - `robots.txt` and `sitemap.xml` — crawler configuration
 
 ## Local preview
@@ -75,4 +74,4 @@ After relevant changes:
 
 ## Publishing
 
-The Pages workflow stages the public files and deploys after a push to `main`. GitHub Pages must use **GitHub Actions** as its source, and `apex.rest` must be configured in the repository Pages settings. DNS and HTTPS changes remain repository-owner actions. Do not push, change Pages settings, or change DNS unless the user explicitly asks.
+Cloudflare serves `apex.rest` and picks up a push to `main` on its own; its configuration lives outside this repository. It publishes the whole repository, not a staged subset: never commit secrets or private material, and keep repository-only files unlinked from the site. Cloudflare caches pages, so check a fresh deploy with a cache-busting query. GitHub Pages is not used. Cloudflare, DNS and HTTPS changes remain repository-owner actions. Do not push or change Cloudflare or DNS settings unless the user explicitly asks.
