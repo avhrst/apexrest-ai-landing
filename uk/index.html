@@ -194,6 +194,19 @@
   "contentUrl": "https://apex.rest/assets/video/pair-uk.mp4"
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Як створити дашборд замовлень в Oracle APEX за допомогою APEXREST",
+  "description": "На прикладі одного дашборда показуємо добір компонентів, роботу з APEXlang, локальний перегляд, візуальні правки, парний режим та імпорт у DEV з вашого дозволу.",
+  "inLanguage": "uk",
+  "uploadDate": "2026-12-11",
+  "duration": "PT1M12S",
+  "thumbnailUrl": "https://apex.rest/assets/video/workflow-uk.jpg",
+  "contentUrl": "https://apex.rest/assets/video/workflow-uk.mp4"
+}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти до основного вмісту</a>
@@ -224,7 +237,7 @@
           <p class="hero-lede">Створюйте застосунки з Codex або Claude Code. Переглядайте сторінки локально, позначайте, що змінити, й перевіряйте APEXlang перед імпортом.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#install">Встановити плагін <span aria-hidden="true">↓</span></a>
-            <a class="button watch-demo" href="#pair-mode" data-watch-pair><i aria-hidden="true"></i>Дивитися демо <small>0:36</small></a>
+            <a class="button watch-demo" href="#overview" data-watch-overview><i aria-hidden="true"></i>Відеоогляд <small>1:12</small></a>
           </div>
         </div>
         <img class="blueprint" src="../assets/showcase/apex-blueprint.svg" width="680" height="510" alt="" fetchpriority="high">
@@ -240,6 +253,42 @@
           <a class="text-link" href="https://apexrest-dev.github.io/apexrest/implementation-status/#home-finance-qualification-2026-11-17" target="_blank" rel="noopener noreferrer">Деталі вимірювання <span aria-hidden="true">↗</span></a>
         </div>
       </aside>
+    </section>
+    <section class="section-block overview" id="overview" aria-labelledby="overview-title">
+      <div class="shell overview-grid">
+        <div class="overview-heading">
+          <p class="section-index">00 / Огляд плагіна · 1:12</p>
+          <h2 id="overview-title">Які замовлення прострочені?</h2>
+        </div>
+        <figure>
+          <video id="overview-film" controls playsinline preload="none" width="1080" height="1350" tabindex="0" aria-labelledby="overview-title" aria-describedby="overview-caption" aria-details="overview-steps" poster="../assets/video/workflow-uk.jpg" src="../assets/video/workflow-uk.mp4">
+            <a href="../assets/video/workflow-uk.mp4">Завантажити MP4</a>
+          </video>
+          <figcaption class="micro-label" id="overview-caption">Анімація · Музика й текст на екрані <a href="../assets/video/workflow-uk.mp4" download>Завантажити MP4 <span aria-hidden="true">↓</span></a></figcaption>
+        </figure>
+        <ol id="overview-steps">
+          <li>
+            <a href="../assets/video/workflow-uk.mp4#t=0" data-start="0" aria-controls="overview-film"><span class="sr-only">Відтворити з </span>0:00</a>
+            <div><strong>Добір компонентів</strong><p>APEXREST добирає графік за тиждень, звіт і фільтр за статусом із локального каталогу. Якщо ввімкнути OpenAI Decisions API, він ранжує варіанти.</p></div>
+          </li>
+          <li>
+            <a href="../assets/video/workflow-uk.mp4#t=22" data-start="22" aria-controls="overview-film"><span class="sr-only">Відтворити з </span>0:22</a>
+            <div><strong>Сторінка та локальний перегляд</strong><p>Агент збирає сторінку в APEXlang. У локальному перегляді фільтр залишає з 12 замовлень лише три прострочені.</p></div>
+          </li>
+          <li>
+            <a href="../assets/video/workflow-uk.mp4#t=38" data-start="38" aria-controls="overview-film"><span class="sr-only">Відтворити з </span>0:38</a>
+            <div><strong>Візуальні правки</strong><p>У режимі Review змініть «Сума» на «Сума (€)». У коментарі попросіть спочатку показати найдавніші прострочені замовлення.</p></div>
+          </li>
+          <li>
+            <a href="../assets/video/workflow-uk.mp4#t=46" data-start="46" aria-controls="overview-film"><span class="sr-only">Відтворити з </span>0:46</a>
+            <div><strong>Парна робота з Omarchy</strong><p>Якщо ввімкнути парний режим, Codex помічає помилку в сортуванні. Claude Code виправляє її, і найдавніше замовлення з’являється першим.</p></div>
+          </li>
+          <li>
+            <a href="../assets/video/workflow-uk.mp4#t=60" data-start="60" aria-controls="overview-film"><span class="sr-only">Відтворити з </span>1:00</a>
+            <div><strong>Дозвіл на імпорт</strong><p>Компілятор Oracle перевіряє код. Ви дозволяєте імпорт у DEV. Перед записом APEXREST створює резервну копію застосунку й перевіряє, чи немає конфліктів.</p></div>
+          </li>
+        </ol>
+      </div>
     </section>
     <section class="section-block features" id="work" aria-labelledby="features-title">
       <div class="shell showcase" id="features">

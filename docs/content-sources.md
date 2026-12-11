@@ -1,5 +1,9 @@
 # Website content sources
 
+## Orders dashboard overview (2026-12-11)
+
+The 72-second English and Ukrainian films illustrate an orders dashboard with sample data. The [component catalog](https://github.com/apexrest-dev/apexrest/blob/77c8a4063c1074652b50a952ac3506704dd6fed2/docs/component-catalog.md) describes optional OpenAI Decisions ranking. The host agent writes APEXlang. [Local preview and Review mode](https://github.com/apexrest-dev/apexrest/blob/77c8a4063c1074652b50a952ac3506704dd6fed2/docs/local-preview.md) support design feedback. The example uses the optional Omarchy integration for the second agent. The final sequence illustrates [authorized DEV import safeguards](https://github.com/apexrest-dev/apexrest/blob/77c8a4063c1074652b50a952ac3506704dd6fed2/docs/deployment-safety.md). The animation makes no claim of a live agent session, compiler result or Oracle import.
+
 ## Local previews and Pair mode (2026-12-11)
 
 - The [plugin source](https://github.com/apexrest-dev/apexrest/tree/77c8a4063c1074652b50a952ac3506704dd6fed2) declares version 2.9.0. See the [APEX 26.2 guide](https://github.com/apexrest-dev/apexrest/blob/77c8a4063c1074652b50a952ac3506704dd6fed2/docs/apex-26.2.md) for the conditions for partial imports. The CLI note dates the last verified registry version to 30 November.

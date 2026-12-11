@@ -258,18 +258,25 @@
     });
   });
 
-  const pairFilm = document.getElementById("pair-film");
-  if (pairFilm) {
-    document.querySelectorAll("a[data-watch-pair]").forEach((link) => {
+  const films = document.querySelectorAll("video");
+  films.forEach((film) => {
+    film.addEventListener("play", () => {
+      films.forEach((other) => { if (other !== film) other.pause(); });
+    });
+  });
+  const overviewFilm = document.getElementById("overview-film");
+  if (overviewFilm) {
+    document.querySelectorAll("a[data-watch-overview], #overview a[data-start]").forEach((link) => {
       link.addEventListener("click", (event) => {
         if (isModifiedClick(event)) return;
         event.preventDefault();
-        if (window.location.hash !== link.hash) history.pushState(null, "", link.hash);
-        pairFilm.focus({ preventScroll: true });
-        pairFilm.scrollIntoView({ behavior: prefersReducedMotion.matches ? "auto" : "smooth", block: "center" });
-        pairFilm.play().catch(() => {
+        if (window.location.hash !== "#overview") history.pushState(null, "", "#overview");
+        overviewFilm.focus({ preventScroll: true });
+        overviewFilm.scrollIntoView({ behavior: prefersReducedMotion.matches ? "auto" : "smooth", block: "center" });
+        if (link.hasAttribute("data-start")) overviewFilm.currentTime = Number(link.dataset.start);
+        overviewFilm.play().catch(() => {
           // Leave native playback controls available if the browser blocks playback.
-          pairFilm.controls = true;
+          overviewFilm.controls = true;
         });
       });
     });
@@ -298,7 +305,7 @@
     };
 
     const play = () => {
-      pairFilm?.pause();
+      films.forEach((film) => film.pause());
       const { video, number, title } = current.dataset;
       const iframe = document.createElement("iframe");
       iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video)}?autoplay=1&rel=0&playsinline=1`;
@@ -352,13 +359,14 @@
       }
     };
 
-    pairFilm?.addEventListener("play", () => {
+    const stopEpisode = () => {
       if (!playing) return;
       playing = false;
       showPoster();
       markEpisodes();
       if (videoStatus) videoStatus.textContent = messages.episodeSelected(current.dataset.number, current.dataset.title);
-    });
+    };
+    films.forEach((film) => film.addEventListener("play", stopEpisode));
 
     episodeLinks.forEach((link) => {
       link.addEventListener("click", (event) => {

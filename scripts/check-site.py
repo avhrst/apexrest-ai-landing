@@ -58,6 +58,21 @@ def check_page(page):
     return set(ids)
 
 
+def check_overview(page, language):
+    html = read(page)
+    path = ("" if language == "en" else "../") + f"assets/video/workflow-{language}"
+    video = re.search(r'<video\b[^>]*\bid="overview-film"[^>]*>', html)
+    required = ('controls', 'playsinline', 'preload="none"', f'poster="{path}.jpg"', f'src="{path}.mp4"')
+    if not video or "autoplay" in video[0] or not all(item in video[0] for item in required):
+        failures.append(f"{page}: check overview player controls, preload and localized media")
+    if not re.search(rf'<a [^>]*href="{re.escape(path)}\.mp4" [^>]*\bdownload\b', html):
+        failures.append(f"{page}: missing overview download")
+    starts = [int(value) for value in re.findall(r'data-start="(\d+)"', html)]
+    if not starts or starts[0] != 0 or starts != sorted(set(starts)) or starts[-1] >= 72:
+        failures.append(f"{page}: check overview chapter times")
+    return starts
+
+
 def software_version(page):
     match = re.search(r'"softwareVersion":\s*"([^"]+)"', read(page))
     return match.group(1) if match else None
@@ -66,6 +81,8 @@ def software_version(page):
 def check_local():
     ids = {page: check_page(page) for page in PAGES}
     english, ukrainian = LANGUAGE_PAIR
+    if check_overview(english, "en") != check_overview(ukrainian, "uk"):
+        failures.append("EN/UK overview chapter mismatch")
     if ids[english] != ids[ukrainian]:
         failures.append(f"EN/UK id mismatch: {sorted(ids[english] ^ ids[ukrainian])}")
     if ids[ARTICLE_PAIR[0]] != ids[ARTICLE_PAIR[1]]:

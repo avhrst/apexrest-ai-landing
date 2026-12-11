@@ -301,6 +301,37 @@ html:lang(uk) .hero h1 { font-size: clamp(45px, 6.1vw, 86px); }
   .stat-bar { grid-template-columns: 14ch 1fr 5ch; }
 }
 
+/* Guided overview */
+.overview { padding-block: clamp(44px, 5vw, 80px); border-bottom: 1px solid var(--line); }
+.overview-grid { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1fr); column-gap: 7%; }
+.overview-heading, .overview ol { grid-column: 2; }
+.overview-heading { align-self: end; }
+.overview .section-index { margin-bottom: 16px; }
+.overview h2 { text-wrap: balance; }
+.overview figure { grid-area: 1 / 1 / 3 / 2; margin: 0; place-self: center; width: min(100%, 500px, max(300px, calc(80svh - 120px))); }
+.overview video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border: 1px solid var(--ink); border-radius: 4px; background: var(--paper-deep); }
+.overview figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--muted); margin-top: 12px; }
+.overview figcaption a { flex-shrink: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.overview figcaption a:hover { color: var(--signal); }
+.overview ol { padding: 0; list-style: none; margin: 0; align-self: start; border-block: 1px solid var(--ink); }
+.overview li { display: grid; grid-template-columns: auto 1fr; gap: clamp(12px, 1.6vw, 24px); padding-block: 14px; align-items: start; }
+.overview li + li { border-top: 1px solid var(--line); }
+.overview li p { margin: 2px 0 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.overview li a { display: inline-flex; gap: 8px; align-items: center; padding: 10px; font: 500 12px var(--font-mono); background: var(--yellow); border-radius: 3px; }
+.overview li a::before { content: ""; border-left: 8px solid currentColor; border-block: 5px solid transparent; }
+.overview li a:hover, .overview li a:focus-visible { background: var(--ink); color: var(--white); }
+@media (max-width: 980px) {
+  .overview-grid { column-gap: 4%; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); }
+  .overview li { padding-block: 12px; }
+  .overview li p { font-size: 14px; }
+  .overview figcaption { font-size: 10px; }
+}
+@media (max-width: 760px) {
+  .overview-grid { display: block; }
+  .overview figure { margin: 0 auto 30px; }
+  .overview-heading { max-width: 500px; margin-inline: auto; }
+}
+
 /* Pair mode film */
 .pair { background: var(--ink); color: var(--paper); }
 .pair-grid { display: grid; align-items: center; grid-template-columns: 1.13fr 1fr; gap: 8%; }
