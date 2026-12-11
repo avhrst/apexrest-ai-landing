@@ -2,7 +2,9 @@
 
 Static English and Ukrainian landing pages for **APEXREST**, the open-source plugin for creating, changing and verifying Oracle APEX applications. It works in the user's current Codex or Claude Code session. People control the import scope and production release decisions.
 
-The September 2026 redesign uses the supplied APEXREST pencil-and-ruler identity, warm paper, near-black type and the logo's blue, yellow and coral accents. Plain HTML, CSS and JavaScript; no package manager, framework or runtime font service.
+The site uses the supplied APEXREST pencil-and-ruler identity on static graph paper. The hero, social cards and localized film share the same pencil drawings. Plain HTML, CSS and JavaScript need no build step or external runtime services.
+
+Each homepage has one 68-second Sketchbook film. Playback starts on request. Chapter links work as native MP4 time fragments without JavaScript. The documentation section links to the APEXREST YouTube channel for more demos.
 
 ## Preview
 

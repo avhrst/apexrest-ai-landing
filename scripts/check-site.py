@@ -60,7 +60,7 @@ def check_page(page):
 
 def check_overview(page, language):
     html = read(page)
-    path = ("" if language == "en" else "../") + f"assets/video/workflow-{language}"
+    path = ("" if language == "en" else "../") + f"assets/video/sketchbook-{language}"
     video = re.search(r'<video\b[^>]*\bid="overview-film"[^>]*>', html)
     required = ('controls', 'playsinline', 'preload="none"', f'poster="{path}.jpg"', f'src="{path}.mp4"')
     if not video or "autoplay" in video[0] or not all(item in video[0] for item in required):
@@ -68,8 +68,22 @@ def check_overview(page, language):
     if not re.search(rf'<a [^>]*href="{re.escape(path)}\.mp4" [^>]*\bdownload\b', html):
         failures.append(f"{page}: missing overview download")
     starts = [int(value) for value in re.findall(r'data-start="(\d+)"', html)]
-    if not starts or starts[0] != 0 or starts != sorted(set(starts)) or starts[-1] >= 72:
+    if starts != [0, 22, 32, 42, 52]:
         failures.append(f"{page}: check overview chapter times")
+    for start in starts:
+        if f'href="{path}.mp4#t={start}" data-start="{start}"' not in html:
+            failures.append(f"{page}: broken chapter link at {start}s")
+    videos = [json.loads(block) for block in re.findall(
+        r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+        if '"VideoObject"' in block]
+    if len(re.findall(r"<video\b", html)) != 1 or len(videos) != 1:
+        failures.append(f"{page}: expected one film and one VideoObject")
+    else:
+        expected = f"https://apex.rest/assets/video/sketchbook-{language}"
+        for key, value in {"contentUrl": expected + ".mp4", "thumbnailUrl": expected + ".jpg",
+                           "inLanguage": language, "duration": "PT1M8S"}.items():
+            if videos[0].get(key) != value:
+                failures.append(f"{page}: check video metadata {key}")
     return starts
 
 

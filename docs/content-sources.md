@@ -1,27 +1,23 @@
 # Website content sources
 
-## Orders dashboard overview (2026-12-11)
+## Sketchbook overview (2026-12-11)
 
-The 72-second English and Ukrainian films illustrate an orders dashboard with sample data. The [component catalog](https://github.com/apexrest-dev/apexrest/blob/77c8a4063c1074652b50a952ac3506704dd6fed2/docs/component-catalog.md) describes optional OpenAI Decisions ranking. The host agent writes APEXlang. [Local preview and Review mode](https://github.com/apexrest-dev/apexrest/blob/77c8a4063c1074652b50a952ac3506704dd6fed2/docs/local-preview.md) support design feedback. The example uses the optional Omarchy integration for the second agent. The final sequence illustrates [authorized DEV import safeguards](https://github.com/apexrest-dev/apexrest/blob/77c8a4063c1074652b50a952ac3506704dd6fed2/docs/deployment-safety.md). The animation makes no claim of a live agent session, compiler result or Oracle import.
+The 68-second English and Ukrainian films illustrate one layout with two charts and a report. The opening artwork and social previews use the original drawing assets and the supplied logo. Only the film itself moves, after the visitor starts playback.
 
-## Local previews and Pair mode (2026-12-11)
+- The [component catalog](https://github.com/apexrest-dev/apexrest/blob/77c8a4063c1074652b50a952ac3506704dd6fed2/docs/component-catalog.md) contains 1,350 APEX 26.2 page examples. OpenAI Decisions API ranking is optional.
+- The [local preview](https://github.com/apexrest-dev/apexrest/blob/77c8a4063c1074652b50a952ac3506704dd6fed2/docs/local-preview.md) supports layout iteration and region title edits. The film shows a simulation. Oracle validation and an authorized import are separate steps.
+- [Peer review](https://github.com/apexrest-dev/apexrest/blob/77c8a4063c1074652b50a952ac3506704dd6fed2/docs/configuration.md#cross-vendor-peer-review) lets another provider review a source diff. The two changes shown are illustrative.
+- Additional demos are on the [APEXREST YouTube channel](https://www.youtube.com/@apexrest-dev).
+
+## Plugin source (2026-12-11)
 
 - The [plugin source](https://github.com/apexrest-dev/apexrest/tree/77c8a4063c1074652b50a952ac3506704dd6fed2) declares version 2.9.0. See the [APEX 26.2 guide](https://github.com/apexrest-dev/apexrest/blob/77c8a4063c1074652b50a952ac3506704dd6fed2/docs/apex-26.2.md) for the conditions for partial imports. The CLI note dates the last verified registry version to 30 November.
-- The [optional Omarchy integration](https://github.com/apexrest-dev/apexrest/tree/77c8a4063c1074652b50a952ac3506704dd6fed2/integrations/omarchy) lets Claude Code edit while Codex reviews changes in read-only mode. This is separate from the plugin’s optional deployment plan review. A review note never grants import permission.
-- Both 36-second films use local report captures, a scripted exchange about a column heading, an animated Omarchy panel and an original instrumental score. The example illustrates design feedback. It provides no evidence of an Oracle import or a live agent session. The dashboard artwork on the landing pages and social previews is an illustration.
-
 ## Home Finance measurement and feature showcase (2026-11-30)
 
 - At the owner's request the hero leads with one measured number and a five-tab feature showcase (library + OpenAI Decisions API, local preview, review mode, precise changes, guarded delivery).
 - **52%.** Source: upstream [implementation status, “Home Finance qualification (2026-11-17)”](https://apexrest-dev.github.io/apexrest/implementation-status/#home-finance-qualification-2026-11-17) at `b3d51d89`. Fixed twelve-page task, ten skills-only generations and ten optimized APEXREST generations, same model (GPT-6.1 Sol Medium). Mean native authoring including every repair: 659.704 s (shown as 11:00) against 313.511 s (5:14), a 52.477% reduction. Uncached main-model input fell from 178,394.8 to 65,964.6 tokens (−63%); Decisions ran in every optimized generation and its 22,305.4 input tokens are separate. The skills-only arm used Oracle's APEXlang 26.1 inventory, example-application and compile skills. Upstream states that this fixed-task observation establishes no general speed SLA; the site repeats that next to the number. The historical (non-optimized) APEXREST cohort averaged 648.849 s and is not shown.
 - Showcase statements: Decisions shortlist of up to 64 candidates in one batched request, off by default with the user's own key, at most three lookups per change ([features](https://github.com/apexrest-dev/apexrest/blob/b3d51d89eddb59586f78007948cd3014fcbef298/docs/features.md)); exact plans that expire after 30 minutes and DEV/QA/TEST-only deployment ([deployment safety](https://apexrest-dev.github.io/apexrest/deployment/)). The APEXlang diff is the edit shown in episode 01.
 - `assets/showcase/local-preview.jpg` and `review-mode.jpg` are real captures of the Preview Showcase application in the local preview, taken for the review-mode video and resized to 1600 px. They show Oracle Universal Theme as rendered by the preview.
-
-## Video series (2026-11-30)
-
-- Section 05 embeds the seven episodes of the [“Oracle APEX with AI agents”](https://www.youtube.com/playlist?list=PLe3nsyhtHRGk) playlist on the [@apexrest-dev](https://www.youtube.com/@apexrest-dev) channel (channel `UCus-gnOXp0K_FwqO03dnt8Q`), published 2026-11-04. Titles, durations and descriptions come from the public playlist feed and watch pages; site titles are shortened and the Ukrainian page translates them. The channel's 2021–2022 uploads (APEX lessons in Russian, a CRM demo, a holiday greeting) predate APEXREST and are not shown.
-- Episode descriptions state that captures come from real runs on plugin source 2.5.0; the site says the episodes were recorded on 2.5–2.6 and that some screens differ from 2.9.0, and that narration is a synthetic English voice with English subtitles. Episode 6 describes connected preview (`--env`); the site summarises the episode and makes no verification claim about it.
-- Thumbnails are the channel's own `maxresdefault` images, resized to 960 px and stored in `assets/video/`. Structured data adds an `ItemList` of `VideoObject` entries and the channel to `sameAs`.
 
 ## Plugin source 2.9.0 (2026-11-30)
 

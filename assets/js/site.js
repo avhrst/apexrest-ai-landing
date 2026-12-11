@@ -1,8 +1,6 @@
 (() => {
-  const header = document.getElementById("site-header");
   const menuToggle = document.getElementById("menu-toggle");
   const navigation = document.getElementById("site-nav");
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const isUkrainian = document.documentElement.lang === "uk";
   const messages = isUkrainian ? {
     copy: "Скопіювати",
@@ -10,24 +8,14 @@
     manualCopy: "Команди виділено. Скопіюйте їх за допомогою Ctrl+C або ⌘C.",
     openNavigation: "Відкрити навігацію",
     closeNavigation: "Закрити навігацію",
-    selected: (id) => `Демонстраційний приклад ${id} обрано. Показуємо контрольні етапи.`,
     awaitingApproval: (id) => `У демонстраційному прикладі ${id} перевірки завершено. Імпорт можливий лише в межах вашого дозволу. Реальні дії не виконуються.`,
-    episodeLabel: "ЕПІЗОД",
-    play: "Відтворити епізод",
-    episodeSelected: (number, title) => `Обрано епізод ${number}: ${title}.`,
-    episodePlaying: (number, title) => `Відтворюється епізод ${number}: ${title}.`
   } : {
     copy: "Copy",
     copied: "Copied",
     manualCopy: "Commands selected. Press Ctrl+C or ⌘C to copy.",
     openNavigation: "Open navigation",
     closeNavigation: "Close navigation",
-    selected: (id) => `Example ${id} selected. Illustrating delivery gates.`,
     awaitingApproval: (id) => `In example ${id}, checks are complete. Import stays within your authorization. No live actions are performed.`,
-    episodeLabel: "EPISODE",
-    play: "Play episode",
-    episodeSelected: (number, title) => `Episode ${number} selected: ${title}.`,
-    episodePlaying: (number, title) => `Playing episode ${number}: ${title}.`
   };
 
   const setMenuState = (open) => {
@@ -63,13 +51,6 @@
     });
   }
 
-  const updateHeader = () => {
-    if (header) header.classList.toggle("is-scrolled", window.scrollY > 24);
-  };
-
-  updateHeader();
-  window.addEventListener("scroll", updateHeader, { passive: true });
-
   const scenarios = {
     change: {
       id: "APX–01",
@@ -100,14 +81,6 @@
   const artifactName = document.getElementById("artifact-name");
   const missionStatus = document.getElementById("mission-status");
   const gates = Array.from(document.querySelectorAll(".gate"));
-  const gateTimers = [];
-  let currentScenario = "change";
-  let gateObserver = null;
-
-  const clearGateTimers = () => {
-    while (gateTimers.length) window.clearTimeout(gateTimers.pop());
-  };
-
   const finishGateSequence = (scenarioKey) => {
     gates.slice(0, -1).forEach((gate) => gate.classList.add("is-complete"));
     const finalGate = gates.at(-1);
@@ -117,36 +90,9 @@
     }
   };
 
-  const runGateSequence = (scenarioKey = "change") => {
-    clearGateTimers();
-    gates.forEach((gate) => gate.classList.remove("is-complete", "is-hold"));
-
-    if (prefersReducedMotion.matches) {
-      finishGateSequence(scenarioKey);
-      return;
-    }
-
-    gates.forEach((gate, index) => {
-      gateTimers.push(window.setTimeout(() => {
-        if (index === gates.length - 1) {
-          gate.classList.add("is-hold");
-          if (missionStatus) {
-            missionStatus.textContent = messages.awaitingApproval(scenarios[scenarioKey].id);
-          }
-        } else {
-          gate.classList.add("is-complete");
-        }
-      }, 260 + index * 430));
-    });
-  };
-
   const selectScenario = (scenarioKey) => {
     const scenario = scenarios[scenarioKey];
     if (!scenario) return;
-    currentScenario = scenarioKey;
-    gateObserver?.disconnect();
-    gateObserver = null;
-
     scenarioButtons.forEach((button) => {
       const selected = button.dataset.scenario === scenarioKey;
       button.classList.toggle("is-selected", selected);
@@ -156,26 +102,14 @@
     if (missionId) missionId.textContent = scenario.id;
     if (missionPrompt) missionPrompt.textContent = scenario.prompt;
     if (artifactName) artifactName.textContent = scenario.artifact;
-    if (missionStatus) missionStatus.textContent = messages.selected(scenario.id);
-    runGateSequence(scenarioKey);
+    finishGateSequence(scenarioKey);
   };
 
   scenarioButtons.forEach((button) => {
     button.addEventListener("click", () => selectScenario(button.dataset.scenario));
   });
 
-  const workOrder = document.querySelector(".work-order");
-  if (workOrder && "IntersectionObserver" in window) {
-    gateObserver = new IntersectionObserver((entries) => {
-      if (!entries[0].isIntersecting) return;
-      gateObserver.disconnect();
-      gateObserver = null;
-      runGateSequence(currentScenario);
-    }, { threshold: 0.3 });
-    gateObserver.observe(workOrder);
-  } else if (workOrder) {
-    runGateSequence(currentScenario);
-  }
+  if (gates.length) finishGateSequence("change");
 
   const isModifiedClick = (event) => event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
   const showcaseTabs = Array.from(document.querySelectorAll(".showcase-tab"));
@@ -258,21 +192,25 @@
     });
   });
 
-  const films = document.querySelectorAll("video");
-  films.forEach((film) => {
-    film.addEventListener("play", () => {
-      films.forEach((other) => { if (other !== film) other.pause(); });
-    });
-  });
   const overviewFilm = document.getElementById("overview-film");
   if (overviewFilm) {
+    const chapters = Array.from(document.querySelectorAll("#overview a[data-start]"));
+    const markChapter = () => {
+      const current = chapters.filter((link) => Number(link.dataset.start) <= overviewFilm.currentTime).pop();
+      for (const chapter of chapters) {
+        if (chapter === current && !overviewFilm.ended) chapter.setAttribute("aria-current", "true");
+        else chapter.removeAttribute("aria-current");
+      }
+    };
+    overviewFilm.addEventListener("timeupdate", markChapter);
+    overviewFilm.addEventListener("ended", markChapter);
     document.querySelectorAll("a[data-watch-overview], #overview a[data-start]").forEach((link) => {
       link.addEventListener("click", (event) => {
         if (isModifiedClick(event)) return;
         event.preventDefault();
         if (window.location.hash !== "#overview") history.pushState(null, "", "#overview");
         overviewFilm.focus({ preventScroll: true });
-        overviewFilm.scrollIntoView({ behavior: prefersReducedMotion.matches ? "auto" : "smooth", block: "center" });
+        overviewFilm.scrollIntoView({ block: "center" });
         if (link.hasAttribute("data-start")) overviewFilm.currentTime = Number(link.dataset.start);
         overviewFilm.play().catch(() => {
           // Leave native playback controls available if the browser blocks playback.
@@ -280,113 +218,6 @@
         });
       });
     });
-  }
-
-  const videoFrame = document.getElementById("video-frame");
-  const episodeLinks = Array.from(document.querySelectorAll(".episode[data-video]"));
-  if (videoFrame && episodeLinks.length) {
-    const posterTemplate = videoFrame.innerHTML;
-    const videoTitle = document.getElementById("video-title");
-    const videoDescription = document.getElementById("video-description");
-    const videoMeta = document.getElementById("video-meta");
-    const videoYouTube = document.getElementById("video-youtube");
-    const videoStatus = document.getElementById("video-status");
-    let current = episodeLinks.find((link) => link.classList.contains("is-selected")) || episodeLinks[0];
-    let playing = false;
-
-    const markEpisodes = () => {
-      episodeLinks.forEach((link) => {
-        const selected = link === current;
-        link.classList.toggle("is-selected", selected);
-        link.classList.toggle("is-playing", selected && playing);
-        if (selected) link.setAttribute("aria-current", "true");
-        else link.removeAttribute("aria-current");
-      });
-    };
-
-    const play = () => {
-      films.forEach((film) => film.pause());
-      const { video, number, title } = current.dataset;
-      const iframe = document.createElement("iframe");
-      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video)}?autoplay=1&rel=0&playsinline=1`;
-      iframe.title = `${number} — ${title}`;
-      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
-      iframe.allowFullscreen = true;
-      videoFrame.replaceChildren(iframe);
-      playing = true;
-      markEpisodes();
-      if (videoStatus) videoStatus.textContent = messages.episodePlaying(number, title);
-      iframe.focus();
-    };
-
-    const showPoster = () => {
-      const { video, number, title } = current.dataset;
-      videoFrame.innerHTML = posterTemplate;
-      const poster = videoFrame.querySelector(".video-poster");
-      const image = videoFrame.querySelector("img");
-      const label = videoFrame.querySelector(".video-play-label");
-      poster.href = `https://youtu.be/${video}`;
-      poster.dataset.video = video;
-      image.src = `${image.getAttribute("src").replace(/[^/]+\.jpg$/, "")}${video}.jpg`;
-      label.textContent = `${messages.play} ${number} — ${title}`;
-      poster.addEventListener("click", (event) => {
-        if (isModifiedClick(event)) return;
-        event.preventDefault();
-        play();
-      });
-    };
-
-    const select = (link) => {
-      const keepPlaying = playing;
-      current = link;
-      const { video, number, title, description, duration } = link.dataset;
-      if (videoTitle) videoTitle.textContent = title;
-      if (videoDescription) videoDescription.textContent = description;
-      if (videoMeta) videoMeta.textContent = `${messages.episodeLabel} ${number} · ${duration}`;
-      if (videoYouTube) videoYouTube.href = `https://youtu.be/${video}`;
-      if (keepPlaying) {
-        play();
-      } else {
-        playing = false;
-        showPoster();
-        markEpisodes();
-        if (videoStatus) videoStatus.textContent = messages.episodeSelected(number, title);
-      }
-      const stage = videoFrame.getBoundingClientRect();
-      if (stage.top < 64 || stage.bottom > window.innerHeight) {
-        videoFrame.scrollIntoView({ behavior: prefersReducedMotion.matches ? "auto" : "smooth", block: "center" });
-      }
-    };
-
-    const stopEpisode = () => {
-      if (!playing) return;
-      playing = false;
-      showPoster();
-      markEpisodes();
-      if (videoStatus) videoStatus.textContent = messages.episodeSelected(current.dataset.number, current.dataset.title);
-    };
-    films.forEach((film) => film.addEventListener("play", stopEpisode));
-
-    episodeLinks.forEach((link) => {
-      link.addEventListener("click", (event) => {
-        if (isModifiedClick(event)) return;
-        event.preventDefault();
-        select(link);
-      });
-    });
-
-    document.querySelectorAll("a[data-episode]").forEach((link) => {
-      link.addEventListener("click", (event) => {
-        const episode = episodeLinks.find((item) => item.dataset.video === link.dataset.episode);
-        if (!episode || isModifiedClick(event)) return;
-        event.preventDefault();
-        select(episode);
-        videoFrame.scrollIntoView({ behavior: prefersReducedMotion.matches ? "auto" : "smooth", block: "center" });
-      });
-    });
-
-    showPoster();
   }
 
   const year = document.getElementById("current-year");
