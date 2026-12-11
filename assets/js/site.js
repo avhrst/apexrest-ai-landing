@@ -5,6 +5,9 @@
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const isUkrainian = document.documentElement.lang === "uk";
   const messages = isUkrainian ? {
+    copy: "Скопіювати",
+    copied: "Скопійовано",
+    manualCopy: "Команди виділено. Скопіюйте їх за допомогою Ctrl+C або ⌘C.",
     openNavigation: "Відкрити навігацію",
     closeNavigation: "Закрити навігацію",
     selected: (id) => `Демонстраційний приклад ${id} обрано. Показуємо контрольні етапи.`,
@@ -14,6 +17,9 @@
     episodeSelected: (number, title) => `Обрано епізод ${number}: ${title}.`,
     episodePlaying: (number, title) => `Відтворюється епізод ${number}: ${title}.`
   } : {
+    copy: "Copy",
+    copied: "Copied",
+    manualCopy: "Commands selected. Press Ctrl+C or ⌘C to copy.",
     openNavigation: "Open navigation",
     closeNavigation: "Close navigation",
     selected: (id) => `Example ${id} selected. Illustrating delivery gates.`,
@@ -171,10 +177,12 @@
     runGateSequence(currentScenario);
   }
 
+  const isModifiedClick = (event) => event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
   const showcaseTabs = Array.from(document.querySelectorAll(".showcase-tab"));
   if (showcaseTabs.length) {
     const panelFor = (tab) => document.getElementById(tab.getAttribute("aria-controls"));
-    const selectTab = (tab, focus = false) => {
+    const tabFromHash = () => showcaseTabs.find((tab) => tab.hash === window.location.hash);
+    const selectTab = (tab) => {
       showcaseTabs.forEach((item) => {
         const selected = item === tab;
         item.classList.toggle("is-selected", selected);
@@ -183,34 +191,87 @@
         const panel = panelFor(item);
         if (panel) panel.hidden = !selected;
       });
-      if (focus) tab.focus();
-      tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+      // Reveal a clipped tab on narrow screens without moving the page vertically.
+      const strip = tab.parentElement;
+      const bounds = strip.getBoundingClientRect();
+      const item = tab.getBoundingClientRect();
+      if (item.left < bounds.left) strip.scrollLeft += item.left - bounds.left;
+      else if (item.right > bounds.right) strip.scrollLeft += item.right - bounds.right;
+    };
+
+    const activateTab = (tab) => {
+      selectTab(tab);
+      tab.focus({ preventScroll: true });
+      if (window.location.hash !== tab.hash) history.replaceState(history.state, "", tab.hash);
     };
 
     showcaseTabs.forEach((tab, index) => {
       tab.addEventListener("click", (event) => {
-        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (isModifiedClick(event)) return;
         event.preventDefault();
-        selectTab(tab);
+        activateTab(tab);
       });
       tab.addEventListener("keydown", (event) => {
         const last = showcaseTabs.length - 1;
         const next = { ArrowRight: index === last ? 0 : index + 1, ArrowLeft: index === 0 ? last : index - 1, Home: 0, End: last }[event.key];
         if (next === undefined) return;
         event.preventDefault();
-        selectTab(showcaseTabs[next], true);
+        activateTab(showcaseTabs[next]);
       });
     });
 
-    const fromHash = showcaseTabs.find((tab) => `#${tab.getAttribute("aria-controls")}` === window.location.hash);
-    const initial = fromHash || showcaseTabs.find((tab) => tab.classList.contains("is-selected")) || showcaseTabs[0];
-    showcaseTabs.forEach((item) => {
-      const selected = item === initial;
-      item.classList.toggle("is-selected", selected);
-      item.setAttribute("aria-selected", String(selected));
-      item.tabIndex = selected ? 0 : -1;
-      const panel = panelFor(item);
-      if (panel) panel.hidden = !selected;
+    selectTab(tabFromHash() || showcaseTabs.find((tab) => tab.classList.contains("is-selected")) || showcaseTabs[0]);
+    window.addEventListener("hashchange", () => {
+      const tab = tabFromHash();
+      if (!tab) return;
+      const panel = panelFor(tab);
+      const wasHidden = panel?.hidden;
+      selectTab(tab);
+      if (wasHidden) panel.scrollIntoView({ block: "start" });
+    });
+  }
+
+  const copyStatus = document.getElementById("copy-status");
+  document.querySelectorAll("button[data-copy]").forEach((button) => {
+    const code = document.getElementById(button.dataset.copy);
+    if (!code) return;
+    let resetTimer;
+    button.textContent = messages.copy;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      window.clearTimeout(resetTimer);
+      if (copyStatus) copyStatus.textContent = "";
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        button.textContent = messages.copied;
+        if (copyStatus) copyStatus.textContent = messages.copied;
+        resetTimer = window.setTimeout(() => { button.textContent = messages.copy; }, 2000);
+      } catch {
+        button.textContent = messages.copy;
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        if (copyStatus) copyStatus.textContent = messages.manualCopy;
+      }
+    });
+  });
+
+  const pairFilm = document.getElementById("pair-film");
+  if (pairFilm) {
+    document.querySelectorAll("a[data-watch-pair]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (isModifiedClick(event)) return;
+        event.preventDefault();
+        if (window.location.hash !== link.hash) history.pushState(null, "", link.hash);
+        pairFilm.focus({ preventScroll: true });
+        pairFilm.scrollIntoView({ behavior: prefersReducedMotion.matches ? "auto" : "smooth", block: "center" });
+        pairFilm.play().catch(() => {
+          // Leave native playback controls available if the browser blocks playback.
+          pairFilm.controls = true;
+        });
+      });
     });
   }
 
@@ -226,8 +287,6 @@
     let current = episodeLinks.find((link) => link.classList.contains("is-selected")) || episodeLinks[0];
     let playing = false;
 
-    const isModifiedClick = (event) => event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
-
     const markEpisodes = () => {
       episodeLinks.forEach((link) => {
         const selected = link === current;
@@ -239,6 +298,7 @@
     };
 
     const play = () => {
+      pairFilm?.pause();
       const { video, number, title } = current.dataset;
       const iframe = document.createElement("iframe");
       iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video)}?autoplay=1&rel=0&playsinline=1`;
@@ -291,6 +351,14 @@
         videoFrame.scrollIntoView({ behavior: prefersReducedMotion.matches ? "auto" : "smooth", block: "center" });
       }
     };
+
+    pairFilm?.addEventListener("play", () => {
+      if (!playing) return;
+      playing = false;
+      showPoster();
+      markEpisodes();
+      if (videoStatus) videoStatus.textContent = messages.episodeSelected(current.dataset.number, current.dataset.title);
+    });
 
     episodeLinks.forEach((link) => {
       link.addEventListener("click", (event) => {

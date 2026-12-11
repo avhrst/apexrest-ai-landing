@@ -37,7 +37,11 @@ def check_page(page):
     for fragment in sorted(set(re.findall(r'href="#([^"]+)"', html))):
         if fragment not in ids:
             failures.append(f"{page}: fragment #{fragment} has no target")
-    for value in re.findall(r'(?:href|src)="([^"]+)"', html):
+    for attr, targets in re.findall(r'\s(aria-controls|aria-labelledby|aria-describedby|data-copy)="([^"]+)"', html):
+        for target in targets.split():
+            if target not in ids:
+                failures.append(f"{page}: {attr} references missing #{target}")
+    for value in re.findall(r'(?:href|src|poster)="([^"]+)"', html):
         target = re.split(r"[#?]", value)[0]
         if not target or re.match(r"[a-z][a-z0-9+.-]*:", target):
             continue
