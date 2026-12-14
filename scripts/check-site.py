@@ -92,9 +92,45 @@ def software_version(page):
     return match.group(1) if match else None
 
 
+def check_release(page):
+    html = read(page)
+    version = software_version(page)
+    if not version or f" · {version}</span>" not in html or f"APEXREST {version} / " not in html:
+        failures.append(f"{page}: release heading, install version and softwareVersion must match")
+    if 'href="#release-3-1"' not in html or 'id="release-3-1"' not in html:
+        failures.append(f"{page}: missing 3.1 release link or section")
+    release = html.split('id="release-3-1"', 1)[-1].split('</section>', 1)[0]
+    samples = re.findall(r'<input [^>]*name="release-sample" id="sample-(\w+)" aria-controls="result-\1"( checked)?>', release)
+    if samples != [("all", " checked"), ("4", ""), ("8", ""), ("16", "")]:
+        failures.append(f"{page}: check sample controls and default selection")
+    numbers = []
+    for key, _ in samples:
+        block = release.split(f'id="result-{key}"', 1)[-1].split('</dl>', 1)
+        if len(block) != 2 or f'for="sample-{key}"' not in release:
+            failures.append(f"{page}: incomplete sample {key}")
+            continue
+        times = re.findall(r'<b>(\d+[.,]\d\d)\s[сs]</b>', block[0])
+        ratios = re.findall(r'<b>(\d+[.,]\d\d)×</b>', block[1].split('</p>', 1)[0])
+        widths = re.findall(r'--bar: ([0-9.]+)%', block[0])
+        if len(times) != 3 or len(ratios) != 2 or len(widths) != 3:
+            failures.append(f"{page}: missing times, ratios or bars for sample {key}")
+            continue
+        seconds = [float(t.replace(",", ".")) for t in times]
+        speedups = [float(t.replace(",", ".")) for t in ratios]
+        # The published ratios use unrounded totals. Displayed means have two decimal places.
+        if min(seconds) <= 0 or any(abs(seconds[i] / seconds[2] - speedups[i]) > .015 for i in range(2)):
+            failures.append(f"{page}: speedup and displayed times disagree for sample {key}")
+        if any(abs(seconds[i] * 100 / 26 - float(widths[i])) > .01 for i in range(3)):
+            failures.append(f"{page}: timing bars must share a 26-second scale")
+        numbers.append((key, seconds, speedups))
+    return numbers
+
+
 def check_local():
     ids = {page: check_page(page) for page in PAGES}
     english, ukrainian = LANGUAGE_PAIR
+    if check_release(english) != check_release(ukrainian):
+        failures.append("EN/UK release measurements differ")
     if check_overview(english, "en") != check_overview(ukrainian, "uk"):
         failures.append("EN/UK overview chapter mismatch")
     if ids[english] != ids[ukrainian]:

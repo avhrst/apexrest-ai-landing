@@ -1,5 +1,13 @@
 # APEXREST for Codex content refresh
 
+## 14 December 2026 · APEXREST 3.1.0
+
+The English and Ukrainian pages share a versioned release section, interactive timing chart, first-attempt import summary and installation guidance. The artwork and overview film contain no release-specific version and were retained. [Source notes](docs/content-sources.md) distinguish the published source from the standalone npm release and the local APEX 26.2.1 test build.
+
+The timing selector uses native radio buttons and works without JavaScript. The local checker compares both languages, the default selection, labels, durations, ratios and proportional bar widths. The older Home Finance study remains separate from the repeated page-edit comparison.
+
+Local Chromium checks exercised both languages at twelve viewport widths from 320 to 1,440 px. Four additional checks used JavaScript disabled on phone and desktop layouts. They covered all chart values against the recorded means, radio keyboard navigation, the expandable notes, horizontal overflow, the language links and the film's initial paused state. The interactive checks also covered the mobile menu and example scenario. Static checks covered the sitemap, references, metadata and local assets.
+
 ## 2026-10-04 refresh
 
 A full project review found the site behind upstream: npm `latest` had moved from 0.4.0-beta.1 to **1.2.0**, and upstream 1.0.0 had removed agent teams, so section 04 linked to two deleted guides (`work-modes`, `agent-workflow`, both languages). Sources were re-read at upstream commit `13a5c617f7fa74d4cdf1ac09925b4322f4a77500`; see [docs/content-sources.md](docs/content-sources.md).
