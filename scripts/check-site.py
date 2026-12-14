@@ -95,6 +95,9 @@ def software_version(page):
 def check_release(page):
     html = read(page)
     version = software_version(page)
+    # Cloudflare otherwise treats package@version as an email address and hides it without JS.
+    if not re.search(r'<code><!--email_off-->apexrest@[0-9.]+<!--/email_off--></code>', html):
+        failures.append(f"{page}: keep the npm package name readable without JavaScript")
     if not version or f" · {version}</span>" not in html or f"APEXREST {version} / " not in html:
         failures.append(f"{page}: release heading, install version and softwareVersion must match")
     if 'href="#release-3-1"' not in html or 'id="release-3-1"' not in html:
