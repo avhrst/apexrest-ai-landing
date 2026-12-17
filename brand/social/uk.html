@@ -4,65 +4,31 @@
   <meta charset="utf-8">
   <title>APEXREST · ШІ-агенти для Oracle APEX.</title>
   <link rel="stylesheet" href="../../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../../assets/css/site.css">
   <style>
-    * { box-sizing: border-box; }
-    body {
-      --paper: #fcfbf5;
-      --rule: rgba(57, 141, 202, .17);
-      margin: 0;
-      width: 1200px;
-      height: 630px;
-      overflow: hidden;
-      padding: 48px 62px 44px 78px;
-      background-color: var(--paper);
-      background-image:
-        linear-gradient(to right, transparent 39px, #ed797576 39px 41px, transparent 41px),
-        linear-gradient(var(--rule) 1px, transparent 1px),
-        linear-gradient(to right, var(--rule) 1px, transparent 1px);
-      background-size: 100% 100%, 26px 26px, 26px 26px;
-      color: #172b45;
-      font-family: Manrope, Arial, sans-serif;
-    }
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 84px;
-      padding-bottom: 26px;
-      border-bottom: 1px solid #82a2b9;
-      font: 500 22px/1.2 'IBM Plex Mono', monospace;
-    }
-    .logo { width: 246px; height: auto; background: var(--paper); outline: 15px solid var(--paper); }
-    main { position: relative; display: flex; align-items: center; height: 454px; }
-    .art { position: absolute; right: -25px; width: 572px; height: 429px; }
-    h1 { margin: 0 0 46px; font-size: 85px; font-weight: 750; line-height: 1.12; letter-spacing: -.048em; word-spacing: .06em; }
-    html:lang(uk) h1 { font-size: 77px; }
-    mark { position: relative; color: #105caa; background: none; isolation: isolate; }
-    mark::after {
-      content: "";
-      position: absolute;
-      inset: auto -1% 10% 0;
-      height: .23em;
-      z-index: -1;
-      background: #ffd541;
-      clip-path: polygon(0 26%, 9% 17%, 38% 8%, 83% 0, 100% 12%, 99% 35%, 100% 54%, 98% 86%, 70% 76%, 46% 82%, 1% 100%, 2% 72%);
-      transform: rotate(-1deg);
-    }
-    p { margin: 0; font-size: 30px; font-weight: 650; letter-spacing: -.035em; }
-    b { padding: 0 8px; color: #b82e2e; font: 600 32px/1 'IBM Plex Mono', monospace; }
+    body { position: relative; overflow: hidden; width: 1200px; height: 630px; }
+    header, main { position: absolute; left: 68px; z-index: 1; }
+    header { top: 62px; }
+    header img { width: 215px; }
+    main { top: 190px; }
+    .hero h1 { font-size: 88px; margin: 0 0 36px -.045em; }
+    :lang(uk) .hero h1 { font-size: 76px; }
+    p { font-size: 30px; font-weight: 630; letter-spacing: -.03em; }
+    b { color: var(--red); margin-inline: 5px; }
+    footer { position: absolute; left: 68px; bottom: 56px; font: 500 21px var(--font-mono); }
+    .stack { width: 920px; top: 48%; left: 76%; }
   </style>
 </head>
 <body>
-  <header>
-    <img class="logo" src="../../assets/brand/apexrest-logo.svg" alt="APEXREST">
-    <span>apex.rest</span>
-  </header>
-  <main>
-    <div>
-      <h1>ШІ-агенти для<br><mark>Oracle APEX.</mark></h1>
-      <p>Codex <b>+</b> Claude Code</p>
-    </div>
-    <img class="art" src="../../assets/showcase/sketch-uk.webp" alt="">
+  <header><img src="../../assets/brand/apexrest-logo.svg" alt="APEXREST"></header>
+  <main class="hero">
+    <h1>ШІ-агенти для<br><em>Oracle APEX.</em></h1>
+    <p>Codex <b>+</b> Claude Code</p>
   </main>
+  <div class="stack" aria-hidden="true">
+    <div class="circuit"></div>
+    <div class="platter"><img src="../../assets/showcase/stack.webp" alt=""></div>
+  </div>
+  <footer>apex.rest</footer>
 </body>
 </html>

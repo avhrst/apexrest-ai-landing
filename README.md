@@ -2,7 +2,9 @@
 
 Static English and Ukrainian landing pages for **APEXREST**, the open-source plugin for creating, changing and verifying Oracle APEX applications. It works in the user's current Codex or Claude Code session. People control the import scope and production release decisions.
 
-The site uses the supplied APEXREST pencil-and-ruler identity on static graph paper. The hero, social cards and localized film share the same pencil drawings. Plain HTML, CSS and JavaScript need no build step or external runtime services.
+The original APEXREST pencil-and-ruler logo sits on warm paper with graphite type and red accents. The landing pages use plain HTML, CSS and JavaScript with self-hosted assets. There is no build step.
+
+The hero combines a local SVG circuit with a three-layer database modeled in [stack.js](assets/js/stack.js). WebGL 2 animates the geometry while the hero is visible. The motion control pauses the model and the signal paths. Reduced motion starts paused. The [static render](assets/showcase/stack.webp) is also used for the social cards and as a fallback without WebGL or JavaScript.
 
 Each homepage has one 68-second Sketchbook film. Playback starts on request. Chapter links work as native MP4 time fragments without JavaScript. The documentation section links to the APEXREST YouTube channel for more demos.
 
@@ -15,6 +17,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - English: <http://127.0.0.1:8000/>
 - Ukrainian: <http://127.0.0.1:8000/uk/>
 - Brandbook: <http://127.0.0.1:8000/brand/brandbook.html>
+
+The simple server above is useful for layout checks. For chapter seeking, use a static server with HTTP byte ranges for MP4.
 
 Both language pages are complete static documents with an EN / UA switch and no automatic redirect. Their metadata, headings, product links and interactive messages remain aligned. HTML uses the standard `uk` language code; UA is the visible label. The sample mission is an illustration and executes no real imports or releases.
 
@@ -40,6 +44,7 @@ After changes, check JavaScript syntax, XML, CSS braces, whitespace, local asset
 
 ```sh
 node --check assets/js/site.js
+node --check assets/js/stack.js
 python3 scripts/check-site.py
 git diff --check
 ```

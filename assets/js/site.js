@@ -5,14 +5,14 @@
   const messages = isUkrainian ? {
     copy: "Скопіювати",
     copied: "Скопійовано",
-    manualCopy: "Команди виділено. Скопіюйте їх за допомогою Ctrl+C або ⌘C.",
+    manualCopy: "Текст виділено. Щоб скопіювати, натисніть Ctrl+C або ⌘C.",
     openNavigation: "Відкрити навігацію",
     closeNavigation: "Закрити навігацію",
     awaitingApproval: (id) => `У демонстраційному прикладі ${id} перевірки завершено. Імпорт можливий лише в межах вашого дозволу. Реальні дії не виконуються.`,
   } : {
     copy: "Copy",
     copied: "Copied",
-    manualCopy: "Commands selected. Press Ctrl+C or ⌘C to copy.",
+    manualCopy: "Text selected. Press Ctrl+C or ⌘C to copy.",
     openNavigation: "Open navigation",
     closeNavigation: "Close navigation",
     awaitingApproval: (id) => `In example ${id}, checks are complete. Import stays within your authorization. No live actions are performed.`,
@@ -23,7 +23,6 @@
     menuToggle.setAttribute("aria-expanded", String(open));
     menuToggle.setAttribute("aria-label", open ? messages.closeNavigation : messages.openNavigation);
     navigation.classList.toggle("is-open", open);
-    document.body.classList.toggle("nav-open", open);
   };
 
   if (menuToggle && navigation) {
@@ -46,9 +45,13 @@
       }
     });
 
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 760) setMenuState(false);
-    });
+    const header = document.querySelector(".site-header");
+    for (const event of ["pointerdown", "focusin"]) {
+      document.addEventListener(event, ({ target }) => {
+        if (navigation.classList.contains("is-open") && !header.contains(target)) setMenuState(false);
+      });
+    }
+    matchMedia("(max-width: 1010px)").addEventListener("change", () => setMenuState(false));
   }
 
   const scenarios = {
@@ -112,6 +115,46 @@
   if (gates.length) finishGateSequence("change");
 
   const isModifiedClick = (event) => event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+  const screenshot = document.querySelector(".screenshot");
+  if (screenshot?.showModal) {
+    const zoom = screenshot.querySelector(".zoom");
+    const caption = document.getElementById("shot-caption");
+    for (const link of document.querySelectorAll(".showcase-shot a")) {
+      link.addEventListener("click", event => {
+        if (isModifiedClick(event)) return;
+        event.preventDefault();
+        const img = link.querySelector("img").cloneNode();
+        img.loading = "eager";
+        caption.textContent = img.alt;
+        zoom.replaceChildren(img);
+        zoom.classList.remove("full-size");
+        zoom.setAttribute("aria-pressed", "false");
+        screenshot.showModal();
+      });
+    }
+    zoom.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        zoom.click();
+      }
+    });
+    zoom.addEventListener("click", event => {
+      const rect = zoom.getBoundingClientRect();
+      const magnify = !zoom.classList.contains("full-size");
+      const x = event.detail ? (event.clientX - rect.left) / rect.width : 0.5;
+      const y = event.detail ? (event.clientY - rect.top) / rect.height : 0.5;
+      zoom.setAttribute("aria-pressed", String(magnify));
+      zoom.classList.toggle("full-size", magnify);
+      if (magnify) {
+        zoom.scrollLeft = zoom.scrollWidth * x - zoom.clientWidth / 2;
+        zoom.scrollTop = zoom.scrollHeight * y - zoom.clientHeight / 2;
+      }
+    });
+    screenshot.addEventListener("click", event => {
+      if (event.target === screenshot) screenshot.close();
+    });
+  }
+
   const showcaseTabs = Array.from(document.querySelectorAll(".showcase-tab"));
   if (showcaseTabs.length) {
     const panelFor = (tab) => document.getElementById(tab.getAttribute("aria-controls"));
@@ -123,7 +166,10 @@
         item.setAttribute("aria-selected", String(selected));
         item.tabIndex = selected ? 0 : -1;
         const panel = panelFor(item);
-        if (panel) panel.hidden = !selected;
+        if (panel) {
+          panel.hidden = !selected;
+          panel.tabIndex = 0;
+        }
       });
       // Reveal a clipped tab on narrow screens without moving the page vertically.
       const strip = tab.parentElement;
@@ -137,6 +183,7 @@
       selectTab(tab);
       tab.focus({ preventScroll: true });
       if (window.location.hash !== tab.hash) history.replaceState(history.state, "", tab.hash);
+      updateLanguageLinks(tab.hash);
     };
 
     showcaseTabs.forEach((tab, index) => {
@@ -146,6 +193,11 @@
         activateTab(tab);
       });
       tab.addEventListener("keydown", (event) => {
+        if (event.key === " ") {
+          event.preventDefault();
+          activateTab(tab);
+          return;
+        }
         const last = showcaseTabs.length - 1;
         const next = { ArrowRight: index === last ? 0 : index + 1, ArrowLeft: index === 0 ? last : index - 1, Home: 0, End: last }[event.key];
         if (next === undefined) return;
@@ -161,16 +213,23 @@
       const panel = panelFor(tab);
       const wasHidden = panel?.hidden;
       selectTab(tab);
-      if (wasHidden) panel.scrollIntoView({ block: "start" });
+      if (wasHidden) tab.parentElement.scrollIntoView({ block: "start" });
     });
   }
+
+  function updateLanguageLinks(hash) {
+    for (const link of document.querySelectorAll(".language-switch a")) link.hash = hash;
+  }
+  updateLanguageLinks(location.hash);
+  window.addEventListener("hashchange", () => updateLanguageLinks(location.hash));
 
   const copyStatus = document.getElementById("copy-status");
   document.querySelectorAll("button[data-copy]").forEach((button) => {
     const code = document.getElementById(button.dataset.copy);
     if (!code) return;
     let resetTimer;
-    button.textContent = messages.copy;
+    const label = button.dataset.label || messages.copy;
+    button.textContent = label;
     button.hidden = false;
     button.addEventListener("click", async () => {
       window.clearTimeout(resetTimer);
@@ -179,9 +238,9 @@
         await navigator.clipboard.writeText(code.textContent);
         button.textContent = messages.copied;
         if (copyStatus) copyStatus.textContent = messages.copied;
-        resetTimer = window.setTimeout(() => { button.textContent = messages.copy; }, 2000);
+        resetTimer = window.setTimeout(() => { button.textContent = label; }, 2000);
       } catch {
-        button.textContent = messages.copy;
+        button.textContent = label;
         const range = document.createRange();
         range.selectNodeContents(code);
         const selection = window.getSelection();
@@ -209,6 +268,7 @@
         if (isModifiedClick(event)) return;
         event.preventDefault();
         if (window.location.hash !== "#overview") history.pushState(null, "", "#overview");
+        updateLanguageLinks("#overview");
         overviewFilm.focus({ preventScroll: true });
         overviewFilm.scrollIntoView({ block: "center" });
         if (link.hasAttribute("data-start")) overviewFilm.currentTime = Number(link.dataset.start);
@@ -218,6 +278,19 @@
         });
       });
     });
+  }
+
+  // Content stays visible if animation or observation is unavailable.
+  if ("IntersectionObserver" in window) {
+    const sections = document.querySelectorAll(".section-index, .release-chart, .trace-list li, .setup-panel");
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("entered");
+        reveal.unobserve(entry.target);
+      }
+    });
+    sections.forEach(section => reveal.observe(section));
   }
 
   const year = document.getElementById("current-year");

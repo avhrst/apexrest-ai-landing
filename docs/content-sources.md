@@ -1,5 +1,11 @@
 # Website content sources
 
+## Bilingual landing page (17 December 2026)
+
+- The [plugin source](https://github.com/apexrest-dev/apexrest/tree/6fb40b61cafc3995b1666b8166b2c2de05857890) and the [npm registry](https://registry.npmjs.org/apexrest/latest) both report 3.1.0 at the time of this check. The [source catalog](https://github.com/apexrest-dev/apexrest/blob/6fb40b61cafc3995b1666b8166b2c2de05857890/docs/component-catalog.md) contains 1,350 public examples. The CLI section identifies the additional 27 in the npm distribution separately, following the 14 December verification below.
+- The [project README](https://github.com/apexrest-dev/apexrest#quick-start) and [local preview guide](https://apexrest-dev.github.io/apexrest/local-preview/) support the first prompt for an existing APEXlang project. The [Oracle APEX overview](https://www.oracle.com/apex/) describes the role of APEXlang. The 3D illustration represents code and a database. The feature explorer uses the existing local captures.
+- The [Home Finance study](https://apexrest-dev.github.io/apexrest/implementation-status/#home-finance-qualification-2026-11-17) measured mean authoring time including repairs. The hero displays the rounded means and conditions. Import timings remain in the separate 3.1.0 section.
+
 ## APEXREST 3.1.0 and APEX 26.2.1 (14 December 2026)
 
 - [Upstream source at 6fb40b61](https://github.com/apexrest-dev/apexrest/tree/6fb40b61cafc3995b1666b8166b2c2de05857890) identifies version 3.1.0. The [release notes](https://apexrest-dev.github.io/apexrest/release-notes/), [change log](https://github.com/apexrest-dev/apexrest/blob/6fb40b61cafc3995b1666b8166b2c2de05857890/CHANGELOG.md) and [Composer guide](https://apexrest-dev.github.io/apexrest/composer/) cover thirteen MCP tools, six skills, authoring, setup, preview and sync. The source version and npm distribution are independent.

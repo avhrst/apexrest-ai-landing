@@ -50,6 +50,10 @@ def check_page(page):
             path = os.path.join(path, "index.html")
         if not os.path.exists(os.path.join(ROOT, path)):
             failures.append(f"{page}: missing local target {target}")
+        elif "#" in value and path.endswith(".html"):
+            fragment = value.partition("#")[2]
+            if fragment and read(path).count(f' id="{fragment}"') != 1:
+                failures.append(f"{page}: unknown or ambiguous fragment {value}")
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
         try:
             json.loads(block)
@@ -144,14 +148,26 @@ def check_local():
         failures.append("article EN/UK image count mismatch")
     if software_version(english) != software_version(ukrainian):
         failures.append("EN/UK softwareVersion mismatch")
-    for stylesheet in ("assets/css/site.css", "assets/css/article.css", "brand/brandbook.css"):
+    for page in LANGUAGE_PAIR:
+        html = read(page)
+        if not all(token in html for token in ("assets/js/stack.js", "assets/showcase/stack.webp",
+                                               "data-pause=", "data-play=")):
+            failures.append(f"{page}: missing hero renderer, fallback or motion labels")
+    for stylesheet in ("assets/css/site.css", "assets/css/article.css", "assets/fonts/fonts.css", "brand/brandbook.css"):
         css = read(stylesheet)
         if css.count("{") != css.count("}"):
             failures.append(f"{stylesheet}: unbalanced braces")
-    try:
-        xml.dom.minidom.parseString(read("sitemap.xml"))
-    except Exception as error:  # noqa: BLE001 - report any parse failure
-        failures.append(f"sitemap.xml: {error}")
+        for target in re.findall(r"""url\(["']?([^"')]+)""", css):
+            if re.match(r"[a-z][a-z0-9+.-]*:|#", target):
+                continue
+            path = os.path.join(ROOT, os.path.dirname(stylesheet), re.split(r"[#?]", target)[0])
+            if not os.path.isfile(path):
+                failures.append(f"{stylesheet}: missing asset {target}")
+    for path in ("sitemap.xml", "assets/showcase/circuit.svg"):
+        try:
+            xml.dom.minidom.parseString(read(path))
+        except Exception as error:  # noqa: BLE001 - report any parse failure
+            failures.append(f"{path}: {error}")
 
 
 def fetch(url, method="GET"):
