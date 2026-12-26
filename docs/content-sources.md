@@ -1,5 +1,11 @@
 # Website content sources
 
+## REST Workshop (26 December 2026)
+
+- [Oracle APEX 26.2 release notes](https://docs.oracle.com/en/database/oracle/apex/26.2/htmrn/desupported-features.html) describe removal of the RESTful Services editor in SQL Workshop. Existing ORDS modules and metadata remain available.
+- [REST Workshop](https://github.com/apexrest-dev/apex-rest-app/tree/fbcfc3bb7c817253ed2051d0decdc9c8757f78b9) is a standalone APEX application under Apache 2.0. Its README and developer guide document application 10001, workspace developer access, module administration, published and unpublished endpoints, the SQL and PL/SQL editor and JSON tools. Three screenshots come from the same revision.
+- The project owner described the build as entirely by Codex with the APEXREST plugin, with no manual coding. This statement applies to this application. The 28-second film uses the application's screenshots, English narration and original music. Both localized pages serve it with English captions and Ukrainian subtitles.
+
 ## Bilingual landing page (17 December 2026)
 
 - The [plugin source](https://github.com/apexrest-dev/apexrest/tree/6fb40b61cafc3995b1666b8166b2c2de05857890) and the [npm registry](https://registry.npmjs.org/apexrest/latest) both report 3.1.0 at the time of this check. The [source catalog](https://github.com/apexrest-dev/apexrest/blob/6fb40b61cafc3995b1666b8166b2c2de05857890/docs/component-catalog.md) contains 1,350 public examples. The CLI section identifies the additional 27 in the npm distribution separately, following the 14 December verification below.

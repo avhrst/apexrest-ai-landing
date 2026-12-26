@@ -1,0 +1,118 @@
+/* REST Workshop announcement and walkthrough. */
+.workshop-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 6%;
+  padding-block: clamp(42px, 4vw, 72px);
+}
+.workshop-intro h1 {
+  margin: 0 0 22px -.04em;
+  font-size: clamp(48px, 5.45vw, 81px);
+  letter-spacing: -.052em;
+  word-spacing: .044em;
+  font-weight: 720;
+  line-height: 1.08;
+}
+.workshop-intro h1 em { font-style: normal; color: var(--red); }
+.workshop-credit {
+  max-width: 32em;
+  font-weight: 620;
+  font-size: clamp(21px, 1.95vw, 29px);
+  line-height: 1.42;
+  letter-spacing: -.029em;
+}
+.workshop-credit strong { font-weight: 760; }
+.workshop-credit mark {
+  color: inherit;
+  background: linear-gradient(transparent 55%, var(--yellow) 55%, var(--yellow) 94%, transparent 94%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.workshop-story { color: var(--ink-soft); font-size: clamp(16px, 1.28vw, 19px); max-width: 57ch; line-height: 1.66; margin-top: 21px; }
+.workshop-story a, .workshop-details a { text-decoration: underline; text-underline-offset: .18em; text-decoration-color: #817c74; }
+.workshop-story a:hover, .workshop-details a:hover { color: var(--signal); }
+.workshop-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 25px; margin: 30px 0 18px; }
+.workshop-actions .text-link { min-height: 44px; }
+.workshop-details { font: 500 13px/1.6 var(--font-mono); color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.workshop-video { position: relative; isolation: isolate; display: grid; justify-items: center; padding-inline: 5%; }
+.workshop-video::before {
+  content: "";
+  position: absolute;
+  inset: -4% -4% 2%;
+  z-index: -1;
+  background-image: linear-gradient(#796b5728 1px, transparent 1px), linear-gradient(90deg, #796b5728 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse, black 44%, transparent 75%);
+}
+.workshop-player { position: relative; width: min(100%, 430px, 54vh); }
+.workshop-video video {
+  display: block;
+  background: var(--paper);
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  height: auto;
+  border: 1px solid #d5d0c6;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px #2821160d, 0 18px 32px -12px #362b1f36;
+}
+.workshop-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 8%;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+}
+.workshop-play span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  color: white;
+  background: var(--red);
+  border-radius: 5px;
+  font: 600 15px/1.35 var(--font-mono);
+  box-shadow: 0 3px 7px #73261724;
+}
+.workshop-play:hover span { background: var(--signal); }
+.workshop-video figcaption { margin-top: 20px; font-size: 12px; text-align: center; color: var(--muted); }
+.workshop-tour { border-top: 1px solid var(--line); padding-block: clamp(50px, 5vw, 78px) var(--section-space); }
+.workshop-tour .showcase-tabs { justify-content: flex-start; gap: clamp(20px, 3.2vw, 50px); }
+.workshop-tour .showcase-tab span { font: 500 13px/1 var(--font-mono); }
+.workshop-tour .showcase-tab.is-selected span { color: var(--signal); }
+.workshop-tour .showcase-panel { grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr); padding-top: 40px; }
+.workshop-tour .showcase-shot { margin-inline: auto; }
+.workshop-tour .showcase-shot img { max-height: 470px; object-fit: contain; }
+.workshop-tour .json-shot { max-width: 520px; }
+.workshop-tour .showcase-links { margin-top: 18px; }
+.workshop-tour h2 { margin-bottom: 18px; }
+.workshop-tour .showcase-links a { min-height: 44px; }
+@media (max-width: 1010px) {
+  .workshop-intro { gap: 4%; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); }
+  .workshop-video { padding-inline: 0; }
+  .workshop-actions { gap: 8px 18px; }
+  .workshop-actions .button { padding: 11px 16px; }
+  .workshop-tour .showcase-panel { grid-template-columns: minmax(0,1fr); }
+  .workshop-tour .showcase-shot { grid-row: auto; }
+}
+@media (max-width: 760px) {
+  .workshop-intro { grid-template-columns: minmax(0,1fr); gap: 36px; padding-block: 36px; }
+  .workshop-intro h1 { font-size: clamp(36px, 11vw, 67px); margin-bottom: 17px; }
+  .workshop-intro .section-index { font-size: 11px; margin-bottom: 16px; }
+  .workshop-actions { margin: 20px 0 12px; }
+  .workshop-details { font-size: 12px; }
+  .workshop-story { margin-top: 15px; }
+  .workshop-player { width: min(100%, 420px); }
+  .workshop-tour .showcase-panel { padding-top: 28px; }
+  .workshop-tour .showcase-tab span { display: none; }
+  .workshop-tour .showcase-tabs { gap: 14px; }
+  .workshop-tour .showcase-tab { padding-inline: 2px; min-height: 44px; }
+}
+@media print {
+  .workshop-video, .workshop-tour .showcase-tabs { display: none; }
+  .workshop-intro { display: block; }
+  .workshop-tour .showcase-panel[hidden] { display: grid !important; }
+}

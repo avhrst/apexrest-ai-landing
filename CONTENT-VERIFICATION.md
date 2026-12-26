@@ -1,5 +1,11 @@
 # APEXREST for Codex content refresh
 
+## 26 December 2026 · REST Workshop
+
+The English and Ukrainian homepages link to localized REST Workshop pages and the public application repository. The 28-second film matches the original MP4 and uses English captions and Ukrainian subtitles. The [source record](docs/content-sources.md) links to the application revision and the Oracle APEX 26.2 release notes.
+
+Local Chrome checks covered the two homepages and two announcement pages from 320 to 1,920 px across 20 viewport widths. Five widths were checked with JavaScript disabled. The checks exercised the announcement and language links, keyboard navigation, screenshot zoom, the mobile menu, user-initiated video playback, seeking and timed text. No video requests were made before playback. The static check also covers workshop assets, localized links, the sitemap and the video settings.
+
 ## 14 December 2026 · APEXREST 3.1.0
 
 The English and Ukrainian pages share a versioned release section, interactive timing chart, first-attempt import summary and installation guidance. The artwork and overview film contain no release-specific version and were retained. [Source notes](docs/content-sources.md) distinguish the published source from the standalone npm release and the local APEX 26.2.1 test build.

@@ -8,6 +8,8 @@ The hero combines a local SVG circuit with a three-layer database modeled in [st
 
 Each homepage has one 68-second Sketchbook film. Playback starts on request. Chapter links work as native MP4 time fragments without JavaScript. The documentation section links to the APEXREST YouTube channel for more demos.
 
+The REST Workshop ribbon opens the [English announcement](rest-workshop/) or [Ukrainian announcement](uk/rest-workshop/). Each page uses the same 28-second English film with local WebVTT tracks. The Ukrainian page enables Ukrainian subtitles by default. Playback is user-initiated. The native player, links and all screenshots work without JavaScript.
+
 ## Preview
 
 ```sh
@@ -16,6 +18,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 - English: <http://127.0.0.1:8000/>
 - Ukrainian: <http://127.0.0.1:8000/uk/>
+- REST Workshop: <http://127.0.0.1:8000/rest-workshop/> and <http://127.0.0.1:8000/uk/rest-workshop/>
 - Brandbook: <http://127.0.0.1:8000/brand/brandbook.html>
 
 The simple server above is useful for layout checks. For chapter seeking, use a static server with HTTP byte ranges for MP4.
@@ -45,6 +48,7 @@ After changes, check JavaScript syntax, XML, CSS braces, whitespace, local asset
 ```sh
 node --check assets/js/site.js
 node --check assets/js/stack.js
+node --check assets/js/workshop.js
 python3 scripts/check-site.py
 git diff --check
 ```

@@ -16,7 +16,8 @@ import xml.dom.minidom
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARTICLE_PAIR = ("blog/replacing-1c-with-oracle-apex/index.html", "uk/blog/zamina-1c-na-oracle-apex/index.html")
-PAGES = ["index.html", "uk/index.html", "404.html", "brand/social/en.html", "brand/social/uk.html", *ARTICLE_PAIR]
+WORKSHOP_PAIR = ("rest-workshop/index.html", "uk/rest-workshop/index.html")
+PAGES = ["index.html", "uk/index.html", "404.html", "brand/social/en.html", "brand/social/uk.html", *ARTICLE_PAIR, *WORKSHOP_PAIR]
 LANGUAGE_PAIR = ("index.html", "uk/index.html")
 # These hosts reject automated requests; their links are checked by hand.
 BOT_BLOCKED = ("linkedin.com", "npmjs.com")
@@ -91,6 +92,40 @@ def check_overview(page, language):
     return starts
 
 
+def check_workshop(home, page, lang):
+    path = "/" + os.path.dirname(page) + "/"
+    link = f'href="{path}"'
+    source = "https://github.com/apexrest-dev/apex-rest-app"
+    ribbon = read(home).partition('id="rest-workshop"')[2].partition("</aside>")[0]
+    if link not in ribbon or f'href="{source}"' not in ribbon:
+        failures.append(f"{home}: missing REST Workshop announcement or source link")
+    html = read(page)
+    if f'<link rel="canonical" href="https://apex.rest{path}">' not in html or link not in html:
+        failures.append(f"{page}: check canonical and language switch")
+    for route in WORKSHOP_PAIR:
+        if f'href="/{os.path.dirname(route)}/"' not in html:
+            failures.append(f"{page}: missing workshop language link for {route}")
+    if f"https://apex.rest{path}</loc>" not in read("sitemap.xml"):
+        failures.append(f"{page}: missing workshop sitemap URL")
+    player = re.search(r"<video\b[^>]*>", html)
+    required = ('controls', 'playsinline', 'preload="none"', 'src="/assets/video/rest-workshop-en.mp4"',
+                'poster="/assets/rest-workshop/poster.jpg"')
+    if not player or "autoplay" in player[0] or not all(item in player[0] for item in required):
+        failures.append(f"{page}: check REST Workshop controls, preload and media")
+    for code in ("en", "uk"):
+        file = f"assets/rest-workshop/{code}.vtt"
+        if not re.search(rf'<track [^>]*src="/{file}"[^>]*srclang="{code}"', html):
+            failures.append(f"{page}: missing {code} text track")
+        if not os.path.isfile(os.path.join(ROOT, file)) or not read(file).startswith("WEBVTT"):
+            failures.append(f"{page}: invalid captions at {file}")
+    if 'srclang="uk" label="Українська" default' not in html and lang == "uk":
+        failures.append(f"{page}: enable Ukrainian subtitles by default")
+    if f'content="https://apex.rest/assets/rest-workshop/share-{lang}.jpg"' not in html:
+        failures.append(f"{page}: check social image language")
+    if not os.path.isfile(os.path.join(ROOT, f"assets/rest-workshop/share-{lang}.jpg")):
+        failures.append(f"{page}: missing REST Workshop social image")
+
+
 def software_version(page):
     match = re.search(r'"softwareVersion":\s*"([^"]+)"', read(page))
     return match.group(1) if match else None
@@ -142,6 +177,10 @@ def check_local():
         failures.append("EN/UK overview chapter mismatch")
     if ids[english] != ids[ukrainian]:
         failures.append(f"EN/UK id mismatch: {sorted(ids[english] ^ ids[ukrainian])}")
+    if ids[WORKSHOP_PAIR[0]] != ids[WORKSHOP_PAIR[1]]:
+        failures.append("REST Workshop EN/UK id mismatch")
+    for home, page, lang in zip(LANGUAGE_PAIR, WORKSHOP_PAIR, ("en", "uk")):
+        check_workshop(home, page, lang)
     if ids[ARTICLE_PAIR[0]] != ids[ARTICLE_PAIR[1]]:
         failures.append(f"article EN/UK id mismatch: {sorted(ids[ARTICLE_PAIR[0]] ^ ids[ARTICLE_PAIR[1]])}")
     if read(ARTICLE_PAIR[0]).count("<img") != read(ARTICLE_PAIR[1]).count("<img"):
@@ -153,7 +192,7 @@ def check_local():
         if not all(token in html for token in ("assets/js/stack.js", "assets/showcase/stack.webp",
                                                "data-pause=", "data-play=")):
             failures.append(f"{page}: missing hero renderer, fallback or motion labels")
-    for stylesheet in ("assets/css/site.css", "assets/css/article.css", "assets/fonts/fonts.css", "brand/brandbook.css"):
+    for stylesheet in ("assets/css/site.css", "assets/css/workshop.css", "assets/css/article.css", "assets/fonts/fonts.css", "brand/brandbook.css"):
         css = read(stylesheet)
         if css.count("{") != css.count("}"):
             failures.append(f"{stylesheet}: unbalanced braces")
@@ -177,7 +216,7 @@ def fetch(url, method="GET"):
 
 def check_external():
     links = set()
-    for page in LANGUAGE_PAIR + ARTICLE_PAIR + ("404.html",):
+    for page in LANGUAGE_PAIR + ARTICLE_PAIR + WORKSHOP_PAIR + ("404.html",):
         links |= set(re.findall(r'href="(https://[^"]+)"', read(page)))
     for url in sorted(links):
         if any(host in url for host in BOT_BLOCKED):

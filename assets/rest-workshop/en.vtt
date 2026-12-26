@@ -1,0 +1,42 @@
+WEBVTT
+
+00:00.170 --> 00:02.030 line:9%
+In APEX 26.2,
+
+00:02.100 --> 00:04.870 line:8%
+Oracle removed the REST editor
+from SQL Workshop.
+
+00:05.100 --> 00:06.640 line:9%
+We're bringing it back.
+
+00:06.980 --> 00:08.480
+Meet REST Workshop,
+
+00:08.550 --> 00:11.810
+an open-source APEX app
+you can fully customize.
+
+00:12.010 --> 00:13.570 line:9%
+Explore endpoints.
+
+00:13.760 --> 00:16.030 line:9%
+Edit SQL and PL/SQL.
+
+00:16.190 --> 00:17.260 line:9%
+Test requests
+
+00:17.330 --> 00:19.240 line:9%
+and compare JSON responses.
+
+00:19.480 --> 00:20.550 line:9%
+Manage modules,
+
+00:20.620 --> 00:22.030 line:9%
+roles, and privileges.
+
+00:22.140 --> 00:24.020 line:9%
+Codex built the entire app
+
+00:24.090 --> 00:25.920 line:9%
+with the APEXREST plugin.
