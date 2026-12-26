@@ -6,6 +6,11 @@
 - [REST Workshop](https://github.com/apexrest-dev/apex-rest-app/tree/fbcfc3bb7c817253ed2051d0decdc9c8757f78b9) is a standalone APEX application under Apache 2.0. Its README and developer guide document application 10001, workspace developer access, module administration, published and unpublished endpoints, the SQL and PL/SQL editor and JSON tools. Three screenshots come from the same revision.
 - The project owner described the build as entirely by Codex with the APEXREST plugin, with no manual coding. This statement applies to this application. The 28-second film uses the application's screenshots, English narration and original music. Both localized pages serve it with English captions and Ukrainian subtitles.
 
+## npm CLI 3.2.0 (26 December 2026)
+
+- The [public npm registry](https://registry.npmjs.org/apexrest/latest) marked [apexrest@3.2.0](https://registry.npmjs.org/apexrest/3.2.0) as `latest`. A clean `npm install -g apexrest` selected 3.2.0 without a version or tag. The public tarball matched the verified build byte for byte.
+- The [plugin source on GitHub](https://github.com/apexrest-dev/apexrest/blob/29e8220d894d8f3281b1aa9dd6a04c9cf3efd411/package.json) still reported 3.1.0. The plugin installation instructions, structured data and December 14 measurements refer to that version.
+
 ## Bilingual landing page (17 December 2026)
 
 - The [plugin source](https://github.com/apexrest-dev/apexrest/tree/6fb40b61cafc3995b1666b8166b2c2de05857890) and the [npm registry](https://registry.npmjs.org/apexrest/latest) both report 3.1.0 at the time of this check. The [source catalog](https://github.com/apexrest-dev/apexrest/blob/6fb40b61cafc3995b1666b8166b2c2de05857890/docs/component-catalog.md) contains 1,350 public examples. The CLI section identifies the additional 27 in the npm distribution separately, following the 14 December verification below.
