@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 420" fill="none" stroke="#222321" stroke-linejoin="round">
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M-1 1L1-1M0 5L5 0M4 6L6 4" stroke-width="1.25"/>
+    </pattern>
+    <pattern id="grid" width="40" height="36" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V36" stroke="#99988e" stroke-width="1.3"/>
+    </pattern>
+    <pattern id="scale" width="40" height="12" patternUnits="userSpaceOnUse">
+      <path d="M.8 12V1m10 11V8m10 4V6m10 6V8" stroke-width="1.25"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-30%" width="150%" height="180%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <!-- Registration marks and construction lines -->
+  <g stroke="#96968e" stroke-width="1">
+    <path d="M23 89h12m-6-6v12m534-60h12m-6-6v12M42 363h12m-6-6v12m506-29h12m-6-6v12M300 393h12m-6-6v12"/>
+    <path opacity=".6" stroke-dasharray="4 5" d="M19 285V135l436-117v154M590 248V64M9 357l599-161M9 200l244 162M78 403l524-141"/>
+    <path d="M20 272l-19-13m453-103 61-16m75 105 27 17M154 362l-66 18"/>
+  </g>
+  <!-- Lower plate, milled edges and drawing surface -->
+  <path d="M31 305l438-117 132 90-435 117Z" fill="#584838" stroke="none" opacity=".19" filter="url(#soft)"/>
+  <g stroke-width="2.2">
+    <path d="M19 272v20l135 90 435-117v-20" fill="#eeede6"/>
+    <path d="M19 272v20l135 90v-20Z" fill="url(#hatch)"/>
+    <path d="M19 282l135 90 435-117" stroke-width="2"/>
+    <path d="M19 272l435-117 135 90-435 117Z" fill="#fffefb"/>
+    <path d="M154 362v20"/>
+  </g>
+  <g transform="matrix(1 -.269 .75 .5 19 272)" stroke-width="1.7">
+    <path d="M13 14h409v152H13Z" fill="url(#grid)" stroke="#aeada6"/>
+    <path d="M14 158h408v14H14Z" fill="url(#scale)" stroke="none"/>
+    <path d="M17 168h404M14 166V14h408"/>
+    <path d="M26 30V20h10m364 0h10v10M26 149v9h10m365 0h10v-9"/>
+  </g>
+  <path d="M164 375l84-23M491 286l85-23" stroke-width="2.6"/>
+</svg>

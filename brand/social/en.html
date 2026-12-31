@@ -2,32 +2,43 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>APEXREST · AI agents for Oracle APEX.</title>
+  <title>APEXREST 3.2 · Oracle APEX with Jev.</title>
   <link rel="stylesheet" href="../../assets/fonts/fonts.css">
   <link rel="stylesheet" href="../../assets/css/site.css">
   <style>
     body { position: relative; overflow: hidden; width: 1200px; height: 630px; }
-    header, main { position: absolute; left: 68px; z-index: 1; }
-    header { top: 62px; }
-    header img { width: 215px; }
-    main { top: 190px; }
-    .hero h1 { font-size: 88px; margin: 0 0 36px -.045em; }
-    :lang(uk) .hero h1 { font-size: 76px; }
-    p { font-size: 30px; font-weight: 630; letter-spacing: -.03em; }
-    b { color: var(--red); margin-inline: 5px; }
-    footer { position: absolute; left: 68px; bottom: 56px; font: 500 21px var(--font-mono); }
-    .stack { width: 920px; top: 48%; left: 76%; }
+    header, main, footer { position: absolute; left: 60px; }
+    header { top: 50px; }
+    header img { width: 220px; }
+    main { top: 179px; }
+    .version { background: var(--yellow); padding: 5px 11px; font: 600 18px var(--font-mono); }
+    h1 { font-size: 79px; margin: 24px 0 24px -.035em; letter-spacing: -.055em; line-height: 1.07; }
+    em { font-style: normal; color: var(--red); }
+    main p { font-size: 26px; font-weight: 630; letter-spacing: -.025em; }
+    footer { bottom: 42px; font: 500 21px var(--font-mono); }
+    .plot { width: 610px; position: absolute; right: 24px; top: 111px; }
+    .plot-example { display: block; }
   </style>
 </head>
 <body>
   <header><img src="../../assets/brand/apexrest-logo.svg" alt="APEXREST"></header>
-  <main class="hero">
-    <h1>AI agents for<br><em>Oracle APEX.</em></h1>
-    <p>Codex <b>+</b> Claude Code</p>
+  <main>
+    <span class="version">APEXREST 3.2.0</span>
+    <h1>Oracle APEX<br><em>with Jev.</em></h1>
+    <p>Codex + Claude Code</p>
   </main>
-  <div class="stack" aria-hidden="true">
-    <div class="circuit"></div>
-    <div class="platter"><img src="../../assets/showcase/stack.webp" alt=""></div>
+  <div class="plot">
+    <div class="plot-canvas">
+      <div class="plot-example">
+        <img src="../../assets/showcase/plot-bar.svg" width="620" height="420" alt="" fetchpriority="high">
+        <p>“Show sales as vertical bars.”</p>
+        <code>chartType<span> = </span>bar</code>
+      </div>
+      <div class="plot-pointer" aria-hidden="true">
+        <svg width="42" height="46" viewBox="0 0 42 46" fill="#1e1e1e" stroke="white" stroke-width="2.5" stroke-linejoin="round"><path d="M3 2l35 18-15 4-5 17Z"/></svg>
+        <b>Jev</b>
+      </div>
+    </div>
   </div>
   <footer>apex.rest</footer>
 </body>

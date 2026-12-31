@@ -1,4 +1,13 @@
-# APEXREST for Codex content refresh
+# APEXREST website verification
+
+## 31 December 2026 · APEXREST 3.2 and Jev
+
+The two homepages distinguish the GitHub plugin from the earlier npm package with the same version. The current [source record](docs/content-sources.md) covers the optional TypeSafe provider, native APEX 26.2 components, the Cards example and the English demo. The Home Finance result retains its separate study conditions. The previous release anchor links to the original 3.1 measurements.
+
+- Local Google Chrome checks covered 26 widths from 320 to 1,920 px in each language, plus five widths with scripts disabled. The illustrative chart selector worked with pointer and keyboard input without network calls to a model.
+- At 390 and 1,370 px in both languages we checked section and language links, the optional Jev settings, all four copy actions with a test clipboard, feature tabs, sample workflow, screenshot viewer, motion control and video playback. We also checked the mobile menu at 390 px.
+- The two article pages, both REST Workshop pages and the 404 page fit seven widths from 320 to 1,440 px. We followed the new Jev links to the correct localized section and verified direct navigation to the setup and earlier release disclosures.
+- Rendered the social previews from their local sources at 1200 × 630. JavaScript syntax, site checks including external links and the separate source and registry versions, sitemap and SVG parsing, CSS brace balance and whitespace checks passed.
 
 ## 26 December 2026 · REST Workshop
 
@@ -80,7 +89,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - English: <http://127.0.0.1:8000/>
 - Ukrainian: <http://127.0.0.1:8000/uk/>
 
-The QA screenshots and machine-readable browser report are temporary local artifacts under `/private/tmp/apexrest-landing-qa/`; they are not published assets. The Pages staging allowlist is unchanged and excludes this report and the brand authoring files.
+The QA screenshots and machine-readable browser report stayed outside the published files.
 
 ## Publication preparation
 

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 420" stroke="#1e1e1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="pen" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M-1 1L1-1M0 5L5 0M4 6L6 4" stroke-width="1.25"/>
+    </pattern>
+    <g id="lid">
+      <path d="M-41 -6l46-12L41 6-5 18Z" stroke="none"/>
+      <path d="M-41 -6l46-12L41 6-5 18Z" fill="white" fill-opacity=".29"/>
+    </g>
+    <g id="shadow" fill="#252522" fill-opacity=".17" stroke="none">
+      <path d="M-41-6l46-12 75 4 25 15-46 12-64 5Z"/>
+    </g>
+  </defs>
+  <path d="M112 202v-98m74 40V84m66 78V67m70 28V48m71 26V30m69-23v24m29 40 95-25" stroke="#898980" stroke-dasharray="3 5" stroke-width="1"/>
+  <g transform="translate(465 214)" fill="#ff5140">
+    <use href="#shadow"/>
+    <path d="M-41-6v-166l36 24v166Z" fill="#e33324"/>
+    <path d="M-41-6v-166l36 24v166Z" fill="url(#pen)"/>
+    <path d="M-5 18v-166l46-12V6Z"/>
+    <use href="#lid" y="-166"/>
+  </g>
+  <g transform="translate(399 232)" fill="#ffda3c">
+    <use href="#shadow"/>
+    <path d="M-41-6v-117l36 24V18Z" fill="#ffb919"/>
+    <path d="M-41-6v-117l36 24V18Z" fill="url(#pen)"/>
+    <path d="M-5 18v-117l46-12V6Z"/>
+    <use href="#lid" y="-117"/>
+  </g>
+  <g transform="translate(333 250)" fill="#38bff3">
+    <use href="#shadow"/>
+    <path d="M-41-6v-143l36 24V18Z" fill="#129fdc"/>
+    <path d="M-41-6v-143l36 24V18Z" fill="url(#pen)"/>
+    <path d="M-5 18v-143l46-12V6Z"/>
+    <use href="#lid" y="-143"/>
+  </g>
+  <g transform="translate(267 268)" fill="#ff5140">
+    <use href="#shadow"/>
+    <path d="M-41-6v-83l36 24V18Z" fill="#e33324"/>
+    <path d="M-41-6v-83l36 24V18Z" fill="url(#pen)"/>
+    <path d="M-5 18v-83l46-12V6Z"/>
+    <use href="#lid" y="-83"/>
+  </g>
+  <g transform="translate(201 286)" fill="#ffda3c">
+    <use href="#shadow"/>
+    <path d="M-41-6v-111l36 24V18Z" fill="#ffb919"/>
+    <path d="M-41-6v-111l36 24V18Z" fill="url(#pen)"/>
+    <path d="M-5 18v-111l46-12V6Z"/>
+    <use href="#lid" y="-111"/>
+  </g>
+  <g transform="translate(135 304)" fill="#38bff3">
+    <use href="#shadow"/>
+    <path d="M-41-6v-63l36 24V18Z" fill="#129fdc"/>
+    <path d="M-41-6v-63l36 24V18Z" fill="url(#pen)"/>
+    <path d="M-5 18v-63l46-12V6Z"/>
+    <use href="#lid" y="-63"/>
+  </g>
+</svg>

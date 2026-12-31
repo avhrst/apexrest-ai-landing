@@ -220,8 +220,19 @@
   function updateLanguageLinks(hash) {
     for (const link of document.querySelectorAll(".language-switch a")) link.hash = hash;
   }
-  updateLanguageLinks(location.hash);
-  window.addEventListener("hashchange", () => updateLanguageLinks(location.hash));
+  function followFragment() {
+    updateLanguageLinks(location.hash);
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  }
+  followFragment();
+  window.addEventListener("hashchange", followFragment);
+  // A second visit to the same fragment does not fire hashchange.
+  document.querySelectorAll('a[href="#jev-setup"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (!isModifiedClick(event)) document.getElementById("jev-setup").open = true;
+    });
+  });
 
   const copyStatus = document.getElementById("copy-status");
   document.querySelectorAll("button[data-copy]").forEach((button) => {
@@ -282,7 +293,7 @@
 
   // Content stays visible if animation or observation is unavailable.
   if ("IntersectionObserver" in window) {
-    const sections = document.querySelectorAll(".section-index, .release-chart, .trace-list li, .setup-panel");
+    const sections = document.querySelectorAll(".section-index, .card-change, .trace-list li, .setup-panel");
     const reveal = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;

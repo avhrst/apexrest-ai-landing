@@ -139,40 +139,52 @@ def check_release(page):
         failures.append(f"{page}: keep the npm package name readable without JavaScript")
     if not version or f" · {version}</span>" not in html or f"APEXREST {version} / " not in html:
         failures.append(f"{page}: release heading, install version and softwareVersion must match")
-    if 'href="#release-3-1"' not in html or 'id="release-3-1"' not in html:
-        failures.append(f"{page}: missing 3.1 release link or section")
-    release = html.split('id="release-3-1"', 1)[-1].split('</section>', 1)[0]
-    samples = re.findall(r'<input [^>]*name="release-sample" id="sample-(\w+)" aria-controls="result-\1"( checked)?>', release)
-    if samples != [("all", " checked"), ("4", ""), ("8", ""), ("16", "")]:
-        failures.append(f"{page}: check sample controls and default selection")
-    numbers = []
-    for key, _ in samples:
-        block = release.split(f'id="result-{key}"', 1)[-1].split('</dl>', 1)
-        if len(block) != 2 or f'for="sample-{key}"' not in release:
-            failures.append(f"{page}: incomplete sample {key}")
-            continue
-        times = re.findall(r'<b>(\d+[.,]\d\d)\s[сs]</b>', block[0])
-        ratios = re.findall(r'<b>(\d+[.,]\d\d)×</b>', block[1].split('</p>', 1)[0])
-        widths = re.findall(r'--bar: ([0-9.]+)%', block[0])
-        if len(times) != 3 or len(ratios) != 2 or len(widths) != 3:
-            failures.append(f"{page}: missing times, ratios or bars for sample {key}")
-            continue
-        seconds = [float(t.replace(",", ".")) for t in times]
-        speedups = [float(t.replace(",", ".")) for t in ratios]
-        # The published ratios use unrounded totals. Displayed means have two decimal places.
-        if min(seconds) <= 0 or any(abs(seconds[i] / seconds[2] - speedups[i]) > .015 for i in range(2)):
-            failures.append(f"{page}: speedup and displayed times disagree for sample {key}")
-        if any(abs(seconds[i] * 100 / 26 - float(widths[i])) > .01 for i in range(3)):
-            failures.append(f"{page}: timing bars must share a 26-second scale")
-        numbers.append((key, seconds, speedups))
-    return numbers
+    if not version:
+        return
+    fragment = "release-" + "-".join(version.split(".")[:2])
+    if f'href="#{fragment}"' not in html or f'id="{fragment}"' not in html:
+        failures.append(f"{page}: missing {version} release link or section")
+    release = html.partition(f'id="{fragment}"')[2].partition('</section>')[0]
+    canonical = re.search(r'<link rel="canonical" href="([^"]+)"', html)
+    if not canonical or f'"releaseNotes": "{canonical[1]}#{fragment}"' not in html:
+        failures.append(f"{page}: structured release URL must use the localized homepage")
+    for marker in ('TypeSafe Jev', 'https://apexrest-dev.github.io/apexrest/jev/',
+                   'TYPESAFE_API_KEY', 'decisionApi', 'apexrest-jev-en-4x5.mp4'):
+        if marker not in release:
+            failures.append(f"{page}: missing Jev reference {marker}")
+    example = re.search(r'<pre><code id="decision-api">(.*?)</code></pre>', release, re.S)
+    try:
+        config = json.loads(example[1]) if example else None
+    except json.JSONDecodeError:
+        config = None
+    if config != {"provider": "typesafe", "enabled": True, "envFile": ".env.typesafe.local",
+                  "allowScreenshots": False}:
+        failures.append(f"{page}: expected a text-only Jev configuration with a private env file")
+    if re.search(r"apikey_[A-Za-z0-9_-]+|TYPESAFE_API_KEY\s*=", html):
+        failures.append(f"{page}: do not publish API credentials")
+    benchmark = html.partition('id="stat-title"')[2].partition('</aside>')[0]
+    if 'id="release-3-1"' not in html or not all(item in benchmark for item in
+            ('OpenAI Decisions', '52%', 'Home Finance', '11:00', '5:14', '#home-finance-qualification-2026-11-17')):
+        failures.append(f"{page}: preserve the earlier release link and separate Home Finance attribution")
+    controls = re.findall(r'<input [^>]*name="chart" id="chart-(\w+)" aria-controls="plot-\1"( checked)?>', html)
+    if controls != [("bar", " checked"), ("line", ""), ("donut", "")]:
+        failures.append(f"{page}: verify chart settings and the default example")
+    styles = read("assets/css/site.css")
+    for key, _ in controls:
+        plot = html.partition(f'id="plot-{key}"')[2].partition('</div>')[0]
+        if (f'for="chart-{key}"' not in html or f'plot-{key}.svg"' not in plot
+                or f'chartType<span> = </span>{key}</code>' not in plot
+                or not re.search(r"<p>[^<]+</p>", plot)
+                or f"#chart-{key}:checked ~ .plot-canvas #plot-{key}" not in styles):
+            failures.append(f"{page}: incomplete chart example for {key}")
+    return controls, config
 
 
 def check_local():
     ids = {page: check_page(page) for page in PAGES}
     english, ukrainian = LANGUAGE_PAIR
     if check_release(english) != check_release(ukrainian):
-        failures.append("EN/UK release measurements differ")
+        failures.append("EN/UK Jev examples differ")
     if check_overview(english, "en") != check_overview(ukrainian, "uk"):
         failures.append("EN/UK overview chapter mismatch")
     if ids[english] != ids[ukrainian]:
@@ -191,7 +203,7 @@ def check_local():
         html = read(page)
         if not all(token in html for token in ("assets/js/stack.js", "assets/showcase/stack.webp",
                                                "data-pause=", "data-play=")):
-            failures.append(f"{page}: missing hero renderer, fallback or motion labels")
+            failures.append(f"{page}: missing database renderer, fallback or motion labels")
     for stylesheet in ("assets/css/site.css", "assets/css/workshop.css", "assets/css/article.css", "assets/fonts/fonts.css", "brand/brandbook.css"):
         css = read(stylesheet)
         if css.count("{") != css.count("}"):
@@ -202,7 +214,8 @@ def check_local():
             path = os.path.join(ROOT, os.path.dirname(stylesheet), re.split(r"[#?]", target)[0])
             if not os.path.isfile(path):
                 failures.append(f"{stylesheet}: missing asset {target}")
-    for path in ("sitemap.xml", "assets/showcase/circuit.svg"):
+    for path in ("sitemap.xml", "assets/showcase/circuit.svg", "assets/showcase/plotter.svg",
+                 "assets/showcase/plot-bar.svg", "assets/showcase/plot-line.svg", "assets/showcase/plot-donut.svg"):
         try:
             xml.dom.minidom.parseString(read(path))
         except Exception as error:  # noqa: BLE001 - report any parse failure

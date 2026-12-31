@@ -1,5 +1,12 @@
 # Website content sources
 
+## APEXREST 3.2 with TypeSafe Jev (31 December 2026)
+
+- [GitHub source](https://github.com/apexrest-dev/apexrest/tree/f3a5bb5f37d223a40b29d257b52c4b8f9a32b481) and [installation instructions](https://github.com/apexrest-dev/apexrest/blob/f3a5bb5f37d223a40b29d257b52c4b8f9a32b481/README.md#install). Install the marketplace plugin for Jev. The [npm registry](https://registry.npmjs.org/apexrest/3.2.0) also lists version 3.2.0. The archive verified on 26 December predates the 31 December [Jev implementation](https://github.com/apexrest-dev/apexrest/commit/cd1311f3a5bba0d2931b0bf640833f3793a450ff).
+- The [Jev guide](https://apexrest-dev.github.io/apexrest/jev/) documents text selection, optional screenshots, relative edits, preview drafts and one final save. The [implementation status](https://apexrest-dev.github.io/apexrest/implementation-status/#jev-ui-decisions-on-apex-262) specifies a maximum of ten design targets per request. The [TypeSafe API](https://docs.typesafe.ai/api/system-one) accepts text and separately enabled images. The website illustrates these concepts without transmitting visitor data to a provider.
+- The hero illustrates the supported bar, line and donut choices. The [English demo](https://github.com/apexrest-dev/apexrest/tree/f3a5bb5f37d223a40b29d257b52c4b8f9a32b481/media/jev-3.2) and the [Cards example](https://github.com/apexrest-dev/apexrest/blob/f3a5bb5f37d223a40b29d257b52c4b8f9a32b481/media/jev-3.2/en/linkedin.txt) come from the upstream project. The diagrams are original illustrations. The Home Finance study below uses the earlier OpenAI Decisions setup.
+- The [bundled 26.2 catalog](https://github.com/apexrest-dev/apexrest/blob/f3a5bb5f37d223a40b29d257b52c4b8f9a32b481/resources/public-templates/26.2/index.json) contains 1,377 template entries, excluding 37 guides. See the [component library](https://apexrest-dev.github.io/apexrest/features/#component-library-read-before-writing) for the other catalog figures.
+
 ## REST Workshop (26 December 2026)
 
 - [Oracle APEX 26.2 release notes](https://docs.oracle.com/en/database/oracle/apex/26.2/htmrn/desupported-features.html) describe removal of the RESTful Services editor in SQL Workshop. Existing ORDS modules and metadata remain available.

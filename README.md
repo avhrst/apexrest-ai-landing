@@ -4,7 +4,9 @@ Static English and Ukrainian landing pages for **APEXREST**, the open-source plu
 
 The original APEXREST pencil-and-ruler logo sits on warm paper with graphite type and red accents. The landing pages use plain HTML, CSS and JavaScript with self-hosted assets. There is no build step.
 
-The hero combines a local SVG circuit with a three-layer database modeled in [stack.js](assets/js/stack.js). WebGL 2 animates the geometry while the hero is visible. The motion control pauses the model and the signal paths. Reduced motion starts paused. The [static render](assets/showcase/stack.webp) is also used for the social cards and as a fallback without WebGL or JavaScript.
+The 3.2 hero uses native radio buttons and local SVGs to illustrate how a request maps to a chart setting. The examples work with scripts disabled and never call a model. The Jev section illustrates a relative Cards edit and includes the optional project settings. The copy button copies the configuration object only. The English Jev MP4 is linked from the upstream repository.
+
+The import workflow pairs a circuit illustration with the three-layer database modeled in [stack.js](assets/js/stack.js). WebGL 2 animates the geometry while the illustration is visible. The motion control pauses the model and the signal paths. Reduced motion starts paused. The [static render](assets/showcase/stack.webp) is the fallback without WebGL or JavaScript.
 
 Each homepage has one 68-second Sketchbook film. Playback starts on request. Chapter links work as native MP4 time fragments without JavaScript. The documentation section links to the APEXREST YouTube channel for more demos.
 
@@ -53,7 +55,7 @@ python3 scripts/check-site.py
 git diff --check
 ```
 
-`scripts/check-site.py` covers local paths, fragment targets, EN/UK ID parity, JSON-LD, CSS braces and the sitemap. Add `--external` to check product links and compare the page version with npm `latest`. `.github/workflows/site-checks.yml` runs the local checks after every push to `main`; `.github/workflows/site-links.yml` runs the external check weekly.
+`scripts/check-site.py` covers local paths, fragment targets, EN/UK ID parity, JSON-LD, CSS braces and the sitemap. Add `--external` to check product links, the plugin version on GitHub and the npm version note separately. `.github/workflows/site-checks.yml` runs the local checks after every push to `main`; `.github/workflows/site-links.yml` runs the external check weekly.
 
 The two pages share `assets/css/site.css`, `assets/js/site.js` and local fonts.
 
